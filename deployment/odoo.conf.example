@@ -1,0 +1,11 @@
+[options]
+; Exemple de configuration — adaptez les chemins à votre installation.
+addons_path = /opt/odoo/addons,/opt/odoo/odoo/addons,/mnt/extra-addons
+db_host = localhost
+db_port = 5432
+db_user = odoo
+db_password = CHANGER_MOI
+http_port = 8069
+list_db = True
+; Mot de passe maître (création/suppression de bases) : à définir et à garder secret
+; admin_passwd = CHANGER_MOI

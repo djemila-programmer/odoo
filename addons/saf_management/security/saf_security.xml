@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_saf" model="res.groups.privilege">
+        <field name="name">SAF Management</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="base.module_category_services"/>
+    </record>
+
+    <record id="group_saf_consult" model="res.groups">
+        <field name="name">Consultation (lecture seule)</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_saf"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Accès en lecture seule aux informations autorisées (rapports validés, données du parc).</field>
+    </record>
+
+    <record id="group_saf_user" model="res.groups">
+        <field name="name">Responsable</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_saf"/>
+        <field name="implied_ids" eval="[(4, ref('group_saf_consult'))]"/>
+        <field name="comment">Saisie des opérations, gestion des informations et soumission des rapports mensuels.</field>
+    </record>
+
+    <record id="group_saf_admin" model="res.groups">
+        <field name="name">Administrateur</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_saf"/>
+        <field name="implied_ids" eval="[(4, ref('group_saf_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Accès complet : validation des rapports, catalogue des indicateurs, utilisateurs.</field>
+    </record>
+</odoo>

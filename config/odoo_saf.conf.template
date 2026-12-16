@@ -1,0 +1,6 @@
+; Modèle de configuration — le script 01_installer.bat génère config\saf_odoo.conf
+; à partir de VOTRE odoo.conf (qui n'est jamais modifié) + le chemin du module SAF.
+[options]
+; addons_path = <chemins existants de votre Odoo>,<ce dossier>\addons
+; http_port   = <repris de votre odoo.conf>
+; db_name     = saf_management

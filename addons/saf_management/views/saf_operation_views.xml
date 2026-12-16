@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======================= Fournisseurs ======================= -->
+    <record id="view_saf_supplier_list" model="ir.ui.view">
+        <field name="name">saf.supplier.list</field>
+        <field name="model">saf.supplier</field>
+        <field name="arch" type="xml">
+            <list string="Fournisseurs">
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="phone"/>
+                <field name="invoice_count"/>
+                <field name="unpaid_total" sum="Total"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_saf_supplier_form" model="ir.ui.view">
+        <field name="name">saf.supplier.form</field>
+        <field name="model">saf.supplier</field>
+        <field name="arch" type="xml">
+            <form string="Fournisseur">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="invoice_count" widget="statinfo" string="Factures"/>
+                        </button>
+                    </div>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Nom du fournisseur"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="address"/>
+                            <field name="unpaid_total"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_saf_supplier_search" model="ir.ui.view">
+        <field name="name">saf.supplier.search</field>
+        <field name="model">saf.supplier</field>
+        <field name="arch" type="xml">
+            <search string="Fournisseurs">
+                <field name="name"/>
+                <group>
+                    <filter name="group_kind" string="Catégorie" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_saf_supplier" model="ir.actions.act_window">
+        <field name="name">Fournisseurs</field>
+        <field name="res_model">saf.supplier</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ======================= Voyages ======================= -->
+    <record id="view_saf_trip_list" model="ir.ui.view">
+        <field name="name">saf.trip.list</field>
+        <field name="model">saf.trip</field>
+        <field name="arch" type="xml">
+            <list string="Voyages">
+                <field name="name"/>
+                <field name="load_date"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="client"/>
+                <field name="loading_site"/>
+                <field name="destination" optional="show"/>
+                <field name="revenue" sum="Total" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'loaded'"
+                       decoration-warning="state == 'crossed'" decoration-success="state == 'unloaded'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_saf_trip_form" model="ir.ui.view">
+        <field name="name">saf.trip.form</field>
+        <field name="model">saf.trip</field>
+        <field name="arch" type="xml">
+            <form string="Voyage">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Chargement">
+                            <field name="vehicle_id"/>
+                            <field name="driver_id"/>
+                            <field name="client"/>
+                            <field name="loading_site"/>
+                            <field name="load_date"/>
+                            <field name="destination"/>
+                        </group>
+                        <group string="Suivi">
+                            <field name="is_local"/>
+                            <field name="to_socodifa_warehouse" invisible="not is_local"/>
+                            <field name="crossed_border"/>
+                            <field name="border_date" invisible="not crossed_border"/>
+                            <field name="unloaded"/>
+                            <field name="unload_date" invisible="not unloaded"/>
+                            <field name="revenue"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Remarques..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_saf_trip_search" model="ir.ui.view">
+        <field name="name">saf.trip.search</field>
+        <field name="model">saf.trip</field>
+        <field name="arch" type="xml">
+            <search string="Voyages">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <filter name="this_month" string="Mois en cours"
+                        domain="[('load_date', '&gt;=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter name="local" string="Locaux" domain="[('is_local', '=', True)]"/>
+                <filter name="not_unloaded" string="Non dépotés" domain="[('unloaded', '=', False)]"/>
+                <filter name="not_crossed" string="Frontière non franchie" domain="[('crossed_border', '=', False)]"/>
+                <group>
+                    <filter name="group_vehicle" string="Camion" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_client" string="Client" context="{'group_by': 'client'}"/>
+                    <filter name="group_site" string="Site de chargement" context="{'group_by': 'loading_site'}"/>
+                    <filter name="group_month" string="Mois" context="{'group_by': 'load_date:month'}"/>
+                    <filter name="group_state" string="Étape" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_saf_trip_graph" model="ir.ui.view">
+        <field name="name">saf.trip.graph</field>
+        <field name="model">saf.trip</field>
+        <field name="arch" type="xml">
+            <graph string="Voyages" type="bar">
+                <field name="load_date" interval="month"/>
+                <field name="loading_site"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_saf_trip" model="ir.actions.act_window">
+        <field name="name">Voyages et transports</field>
+        <field name="res_model">saf.trip</field>
+        <field name="view_mode">list,form,graph</field>
+    </record>
+
+    <!-- ======================= Bons de sortie ======================= -->
+    <record id="view_saf_voucher_list" model="ir.ui.view">
+        <field name="name">saf.voucher.list</field>
+        <field name="model">saf.voucher</field>
+        <field name="arch" type="xml">
+            <list string="Bons de sortie" decoration-warning="not loaded">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="site"/>
+                <field name="vehicle_id"/>
+                <field name="value" sum="Total"/>
+                <field name="loaded"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_saf_voucher_form" model="ir.ui.view">
+        <field name="name">saf.voucher.form</field>
+        <field name="model">saf.voucher</field>
+        <field name="arch" type="xml">
+            <form string="Bon de sortie">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="site"/>
+                            <field name="vehicle_id"/>
+                        </group>
+                        <group>
+                            <field name="value"/>
+                            <field name="loaded"/>
+                            <field name="trip_id"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_saf_voucher_search" model="ir.ui.view">
+        <field name="name">saf.voucher.search</field>
+        <field name="model">saf.voucher</field>
+        <field name="arch" type="xml">
+            <search string="Bons de sortie">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <filter name="not_loaded" string="Sans chargement" domain="[('loaded', '=', False)]"/>
+                <group>
+                    <filter name="group_site" string="Site" context="{'group_by': 'site'}"/>
+                    <filter name="group_month" string="Mois" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_saf_voucher" model="ir.actions.act_window">
+        <field name="name">Bons de sortie</field>
+        <field name="res_model">saf.voucher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ======================= Carburant ======================= -->
+    <record id="view_saf_fuel_list" model="ir.ui.view">
+        <field name="name">saf.fuel.list</field>
+        <field name="model">saf.fuel</field>
+        <field name="arch" type="xml">
+            <list string="Carburant">
+                <field name="date"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id" optional="show"/>
+                <field name="site"/>
+                <field name="source"/>
+                <field name="sonabhy_ref" optional="hide"/>
+                <field name="liters" sum="Litres"/>
+                <field name="amount" sum="Montant"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_saf_fuel_form" model="ir.ui.view">
+        <field name="name">saf.fuel.form</field>
+        <field name="model">saf.fuel</field>
+        <field name="arch" type="xml">
+            <form string="Carburant">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="vehicle_id"/>
+                            <field name="driver_id"/>
+                            <field name="site"/>
+                        </group>
+                        <group>
+                            <field name="source"/>
+                            <field name="sonabhy_ref" invisible="source != 'sonabhy'"/>
+                            <field name="liters"/>
+                            <field name="amount"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_saf_fuel_search" model="ir.ui.view">
+        <field name="name">saf.fuel.search</field>
+        <field name="model">saf.fuel</field>
+        <field name="arch" type="xml">
+            <search string="Carburant">
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <filter name="sonabhy" string="Bons SONABHY" domain="[('source', '=', 'sonabhy')]"/>
+                <group>
+                    <filter name="group_vehicle" string="Camion" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_site" string="Site" context="{'group_by': 'site'}"/>
+                    <filter name="group_month" string="Mois" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_saf_fuel_graph" model="ir.ui.view">
+        <field name="name">saf.fuel.graph</field>
+        <field name="model">saf.fuel</field>
+        <field name="arch" type="xml">
+            <graph string="Carburant" type="bar">
+                <field name="date" interval="month"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_saf_fuel" model="ir.actions.act_window">
+        <field name="name">Carburant</field>
+        <field name="res_model">saf.fuel</field>
+        <field name="view_mode">list,form,graph</field>
+    </record>
+
+    <!-- ======================= Maintenance ======================= -->
+    <record id="view_saf_maintenance_list" model="ir.ui.view">
+        <field name="name">saf.maintenance.list</field>
+        <field name="model">saf.maintenance</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="brand" optional="hide"/>
+                <field name="site"/>
+                <field name="kind"/>
+                <field name="supplier_id" optional="show"/>
+                <field name="cost" sum="Total"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_saf_maintenance_form" model="ir.ui.view">
+        <field name="name">saf.maintenance.form</field>
+        <field name="model">saf.maintenance</field>
+        <field name="arch" type="xml">
+            <form string="Entretien / réparation">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Intitulé de l'intervention"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="vehicle_id"/>
+                            <field name="site"/>
+                            <field name="kind"/>
+                        </group>
+                        <group>
+                            <field name="supplier_id"/>
+                            <field name="cost"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Description des travaux..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_saf_maintenance_search" model="ir.ui.view">
+        <field name="name">saf.maintenance.search</field>
+        <field name="model">saf.maintenance</field>
+        <field name="arch" type="xml">
+            <search string="Maintenance">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <filter name="oil" string="Vidanges" domain="[('kind', '=', 'oil_change')]"/>
+                <filter name="repair" string="Réparations" domain="[('kind', '=', 'repair')]"/>
+                <group>
+                    <filter name="group_vehicle" string="Camion" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="group_site" string="Site" context="{'group_by': 'site'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_month" string="Mois" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_saf_maintenance" model="ir.actions.act_window">
+        <field name="name">Entretiens et réparations</field>
+        <field name="res_model">saf.maintenance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ======================= Pneus ======================= -->
+    <record id="view_saf_tire_usage_list" model="ir.ui.view">
+        <field name="name">saf.tire.usage.list</field>
+        <field name="model">saf.tire.usage</field>
+        <field name="arch" type="xml">
+            <list string="Utilisation de pneus" editable="bottom">
+                <field name="date"/>
+                <field name="vehicle_id"/>
+                <field name="site"/>
+                <field name="quantity" sum="Total"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_saf_tire_usage_search" model="ir.ui.view">
+        <field name="name">saf.tire.usage.search</field>
+        <field name="model">saf.tire.usage</field>
+        <field name="arch" type="xml">
+            <search string="Pneus">
+                <field name="vehicle_id"/>
+                <group>
+                    <filter name="group_site" string="Site" context="{'group_by': 'site'}"/>
+                    <filter name="group_month" string="Mois" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_saf_tire_usage" model="ir.actions.act_window">
+        <field name="name">Pneus utilisés</field>
+        <field name="res_model">saf.tire.usage</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ======================= Stock ======================= -->
+    <record id="view_saf_stock_list" model="ir.ui.view">
+        <field name="name">saf.stock.item.list</field>
+        <field name="model">saf.stock.item</field>
+        <field name="arch" type="xml">
+            <list string="Stocks" editable="bottom" decoration-danger="below_min">
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="site"/>
+                <field name="quantity" sum="Total"/>
+                <field name="min_quantity"/>
+                <field name="below_min" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_saf_stock_search" model="ir.ui.view">
+        <field name="name">saf.stock.item.search</field>
+        <field name="model">saf.stock.item</field>
+        <field name="arch" type="xml">
+            <search string="Stocks">
+                <field name="name"/>
+                <filter name="alerts" string="Sous le seuil" domain="[('below_min', '=', True)]"/>
+                <filter name="tires" string="Pneus" domain="[('kind', '=', 'tire')]"/>
+                <filter name="filters" string="Filtres" domain="[('kind', '=', 'filter')]"/>
+                <filter name="parts" string="Pièces" domain="[('kind', '=', 'part')]"/>
+                <group>
+                    <filter name="group_site" string="Entrepôt" context="{'group_by': 'site'}"/>
+                    <filter name="group_kind" string="Catégorie" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_saf_stock" model="ir.actions.act_window">
+        <field name="name">Stocks pneus, filtres et pièces</field>
+        <field name="res_model">saf.stock.item</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ======================= Incidents ======================= -->
+    <record id="view_saf_incident_list" model="ir.ui.view">
+        <field name="name">saf.incident.list</field>
+        <field name="model">saf.incident</field>
+        <field name="arch" type="xml">
+            <list string="Incidents">
+                <field name="date"/>
+                <field name="kind"/>
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="amount" sum="Total"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_saf_incident_form" model="ir.ui.view">
+        <field name="name">saf.incident.form</field>
+        <field name="model">saf.incident</field>
+        <field name="arch" type="xml">
+            <form string="Incident">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Objet"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="date"/>
+                            <field name="vehicle_id"/>
+                            <field name="driver_id"/>
+                        </group>
+                        <group>
+                            <field name="amount" invisible="kind != 'shortage'"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Détails..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_saf_incident_search" model="ir.ui.view">
+        <field name="name">saf.incident.search</field>
+        <field name="model">saf.incident</field>
+        <field name="arch" type="xml">
+            <search string="Incidents">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="driver_id"/>
+                <filter name="accident" string="Accidents" domain="[('kind', '=', 'accident')]"/>
+                <filter name="absence" string="Absences" domain="[('kind', '=', 'absence')]"/>
+                <filter name="letter" string="Lettres d'explication" domain="[('kind', '=', 'letter')]"/>
+                <filter name="shortage" string="Manquants" domain="[('kind', '=', 'shortage')]"/>
+                <group>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_month" string="Mois" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_saf_incident" model="ir.actions.act_window">
+        <field name="name">Incidents et manquants</field>
+        <field name="res_model">saf.incident</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+.github/modernize/.runtime/
+config/saf_odoo.conf
+config/saf_env.bat
+config/rapport_environnement.txt
+docker-compose.yml
+deployment/docker-compose.yml

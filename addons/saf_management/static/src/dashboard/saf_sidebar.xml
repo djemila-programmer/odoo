@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="saf_management.Sidebar">
+    <aside class="saf-sidebar" t-if="state.visible" aria-label="Navigation SAF Management">
+        <div class="saf-sidebar__brand">
+            <img src="/saf_management/static/description/logo.svg" alt="SAF Management"/>
+            <small>Transport • Logistique • Performance</small>
+        </div>
+        <nav class="saf-sidebar__nav">
+            <t t-foreach="state.items" t-as="item" t-key="item.id">
+                <div class="saf-nav" t-att-class="{'is-active': isActive(item), 'is-open': state.open === item.id}">
+                    <a href="#" class="saf-nav__link" t-on-click.prevent="() => this.onItem(item)">
+                        <i class="fa saf-nav__icon" t-att-class="icon(item)" role="img" t-att-title="item.name"/>
+                        <span class="saf-nav__label"><t t-esc="item.name"/></span>
+                        <i t-if="item.childrenTree and item.childrenTree.length" class="fa fa-angle-down saf-nav__caret" role="img" title="Déplier"/>
+                    </a>
+                    <ul class="saf-nav__sub" t-if="item.childrenTree and item.childrenTree.length and state.open === item.id">
+                        <li t-foreach="item.childrenTree" t-as="child" t-key="child.id">
+                            <a href="#" t-att-class="{'is-active': state.activeId === child.id}"
+                               t-on-click.prevent="() => this.onSubItem(child)"><t t-esc="child.name"/></a>
+                        </li>
+                    </ul>
+                </div>
+            </t>
+        </nav>
+        <div class="saf-sidebar__foot">
+            <strong>SAF Management</strong>
+            <span>v1.0 · Odoo 19</span>
+        </div>
+    </aside>
+</t>
+
+</templates>

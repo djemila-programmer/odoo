@@ -1,0 +1,26 @@
+<odoo>
+  <record id="action_saf_dashboard_v19" model="ir.actions.client">
+    <field name="name">Tableau de bord SAF</field>
+    <field name="tag">saf_management.dashboard</field>
+  </record>
+  <menuitem id="menu_saf_root" name="Gestion SAF" sequence="10" groups="saf_management.group_saf_user"/>
+  <menuitem id="menu_saf_dashboard" name="Tableau de bord" parent="menu_saf_root" action="action_saf_dashboard_v19" sequence="1"/>
+  <menuitem id="menu_saf_fleet" name="Parc automobile" parent="menu_saf_root" sequence="10"/>
+  <menuitem id="menu_saf_vehicles" name="Camions" parent="menu_saf_fleet" action="action_saf_vehicle" sequence="1"/>
+  <menuitem id="menu_saf_drivers" name="Chauffeurs" parent="menu_saf_fleet" action="action_saf_driver" sequence="2"/>
+  <menuitem id="menu_saf_transport" name="Transport" parent="menu_saf_root" sequence="20"/>
+  <menuitem id="menu_saf_trips" name="Voyages" parent="menu_saf_transport" action="action_saf_trip" sequence="1"/>
+  <menuitem id="menu_saf_loadings" name="Chargements et bons de sortie" parent="menu_saf_transport" action="action_saf_loading" sequence="2"/>
+  <menuitem id="menu_saf_fuel" name="Carburant" parent="menu_saf_root" action="action_saf_fuel" sequence="30"/>
+  <menuitem id="menu_saf_maintenance" name="Maintenance" parent="menu_saf_root" action="action_saf_maintenance" sequence="40"/>
+  <menuitem id="menu_saf_stock" name="Magasin et pièces" parent="menu_saf_root" sequence="50"/>
+  <menuitem id="menu_saf_stock_items" name="Articles et stocks" parent="menu_saf_stock" action="action_saf_stock_item" sequence="1"/>
+  <menuitem id="menu_saf_stock_moves" name="Mouvements" parent="menu_saf_stock" action="action_saf_stock_move" sequence="2"/>
+  <menuitem id="menu_saf_accidents" name="Accidents et incidents" parent="menu_saf_root" action="action_saf_accident" sequence="60"/>
+  <menuitem id="menu_saf_hr" name="Ressources humaines" parent="menu_saf_root" action="action_saf_hr_event" sequence="70"/>
+  <menuitem id="menu_saf_finance" name="Finances" parent="menu_saf_root" sequence="80"/>
+  <menuitem id="menu_saf_fin_entries" name="Trésorerie et charges" parent="menu_saf_finance" action="action_saf_finance_entry" sequence="1"/>
+  <menuitem id="menu_saf_invoices" name="Factures et créances" parent="menu_saf_finance" action="action_saf_invoice" sequence="2"/>
+  <menuitem id="menu_saf_reports" name="Rapports mensuels" parent="menu_saf_root" action="action_saf_monthly_report" sequence="90"/>
+  <menuitem id="menu_saf_sites" name="Configuration / Sites" parent="menu_saf_root" action="action_saf_site" sequence="100" groups="saf_management.group_saf_director"/>
+</odoo>

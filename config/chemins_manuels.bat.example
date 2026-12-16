@@ -1,0 +1,7 @@
+@echo off
+REM Copiez ce fichier en config\chemins_manuels.bat et adaptez les chemins
+REM UNIQUEMENT si la détection automatique (scripts\00_detecter_environnement.bat) échoue.
+set "ODOO_BIN=C:\Program Files\Odoo 19.0.20261201\server\odoo-bin"
+set "ODOO_PYTHON=C:\Program Files\Odoo 19.0.20261201\python\python.exe"
+set "ODOO_CONF=C:\Program Files\Odoo 19.0.20261201\server\odoo.conf"
+set "PG_BIN=C:\Program Files\Odoo 19.0.20261201\PostgreSQL\bin"

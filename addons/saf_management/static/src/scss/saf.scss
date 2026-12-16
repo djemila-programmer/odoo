@@ -1,0 +1,421 @@
+.o_saf_dashboard {
+  background: #f3f5f9;
+  min-height: 100%;
+  color: #17233c;
+  .saf-hero {
+    background: linear-gradient(115deg, #101d36 0%, #1c3155 72%, #243e66 100%);
+    border-radius: 16px;
+    padding: 28px 32px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(15, 29, 54, .14);
+    h1 { color: #fff; font-size: 30px; font-weight: 750; margin: 8px 0; }
+    p { color: #d2dbea; margin: 0; }
+  }
+  .saf-eyebrow { color: #ff9b3d; letter-spacing: 2px; font-size: 11px; font-weight: 800; }
+  .saf-hero-mark { font-size: 36px; font-weight: 900; letter-spacing: -2px; color: white; span { color: #ff922e; } }
+  .saf-kpi, .saf-panel {
+    background: white; border-radius: 14px; padding: 18px; height: 100%;
+    box-shadow: 0 3px 14px rgba(22, 39, 67, .06);
+  }
+  .saf-kpi { border-top: 3px solid #24436f; }
+  .saf-kpi-icon { color: #f28b2e; font-size: 18px; margin-bottom: 12px; }
+  .saf-kpi-value { font-size: 27px; font-weight: 800; color: #162541; }
+  .saf-kpi-label { color: #69778d; font-size: 12px; margin-top: 3px; }
+  .saf-green { border-color: #26966b; } .saf-red { border-color: #d9534f; }
+  .saf-orange { border-color: #f28b2e; } .saf-teal { border-color: #159c9a; }
+  .saf-purple { border-color: #7964bd; } .saf-blue { border-color: #3266a5; }
+  .saf-panel h3 { font-size: 17px; font-weight: 750; margin-bottom: 18px; }
+  .saf-stat-line { display:flex; justify-content:space-between; padding: 12px 0; border-bottom: 1px solid #edf0f4; color:#657187; }
+  .saf-stat-line strong { color:#182944; font-size:18px; }
+  .saf-site-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .saf-site-pills span { background:#fff2e7; color:#a95612; padding:7px 11px; border-radius:20px; font-size:12px; font-weight:700; }
+  .saf-alert { padding:11px 0; color:#58677d; border-bottom:1px solid #edf0f4; }
+  .saf-alert i { color:#e8882d; margin-right:9px; }
+  .saf-shortcuts { display:flex; flex-wrap:wrap; gap:10px; }
+  .saf-shortcuts .btn-primary { background:#1b3153; border-color:#1b3153; border-radius:8px; }
+}
+
+.o_saf_list {
+  min-height: 100%;
+  padding: 1.25rem;
+  background: #f3f5f9;
+
+  .o_list_renderer {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e6ebf2;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(22, 39, 67, .06);
+  }
+
+  .o_list_table {
+    margin-bottom: 0;
+
+    thead th {
+      padding-top: 14px;
+      padding-bottom: 14px;
+      background: #f6f8fb;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    tbody td {
+      padding-top: 12px;
+      padding-bottom: 12px;
+      border-color: #edf0f4;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover > td {
+      background: #fff8f1;
+    }
+  }
+}
+
+.o_saf_form {
+  min-height: 100%;
+  background: #f3f5f9;
+
+  .o_form_sheet_bg {
+    padding: 1.5rem;
+    background: #f3f5f9;
+  }
+
+  .o_form_sheet {
+    max-width: 1120px;
+    padding: 2rem;
+    background: #fff;
+    border: 1px solid #e6ebf2;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(22, 39, 67, .07);
+  }
+
+  .o_form_label {
+    color: #52617a;
+    font-weight: 650;
+  }
+
+  .o_field_widget input,
+  .o_field_widget select,
+  .o_field_widget textarea {
+    border-color: #dfe5ed;
+    border-radius: 8px;
+  }
+
+  .o_field_widget input,
+  .o_field_widget select {
+    min-height: 36px;
+  }
+
+  .o_field_widget textarea {
+    min-height: 84px;
+  }
+
+  .o_notebook .nav-link.active {
+    color: #1b3153;
+    border-bottom: 2px solid #f28b2e;
+    font-weight: 700;
+  }
+}
+
+/* Identités couleur des modules SAF */
+.o_saf_theme_fleet { --saf-accent: #3266a5; --saf-accent-soft: #edf4fc; }
+.o_saf_theme_transport { --saf-accent: #7964bd; --saf-accent-soft: #f3effb; }
+.o_saf_theme_fuel { --saf-accent: #159c9a; --saf-accent-soft: #eaf8f7; }
+.o_saf_theme_maintenance { --saf-accent: #f28b2e; --saf-accent-soft: #fff2e7; }
+.o_saf_theme_stock { --saf-accent: #4d7c0f; --saf-accent-soft: #f1f7e8; }
+.o_saf_theme_hr { --saf-accent: #26966b; --saf-accent-soft: #edf8f3; }
+.o_saf_theme_finance { --saf-accent: #0f766e; --saf-accent-soft: #eaf6f4; }
+.o_saf_theme_report { --saf-accent: #24436f; --saf-accent-soft: #edf2f8; }
+.o_saf_theme_config { --saf-accent: #64748b; --saf-accent-soft: #f1f4f7; }
+
+.o_saf_list[class*="o_saf_theme_"] .o_list_renderer {
+  border-top: 3px solid var(--saf-accent);
+}
+
+.o_saf_list[class*="o_saf_theme_"] .o_list_table tbody tr:hover > td {
+  background: var(--saf-accent-soft);
+}
+
+.o_saf_form[class*="o_saf_theme_"] .o_form_sheet {
+  border-top: 4px solid var(--saf-accent);
+}
+
+.o_saf_form[class*="o_saf_theme_"] .o_notebook .nav-link.active {
+  color: var(--saf-accent);
+  border-bottom-color: var(--saf-accent);
+}
+
+.o_saf_form[class*="o_saf_theme_"] .o_field_widget input:focus,
+.o_saf_form[class*="o_saf_theme_"] .o_field_widget select:focus,
+.o_saf_form[class*="o_saf_theme_"] .o_field_widget textarea:focus {
+  border-color: var(--saf-accent);
+  box-shadow: 0 0 0 2px var(--saf-accent-soft);
+}
+
+@media (max-width: 768px) {
+  .o_saf_list {
+    padding: .5rem;
+  }
+
+  .o_saf_form .o_form_sheet_bg {
+    padding: .5rem;
+  }
+
+  .o_saf_form .o_form_sheet {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+}
+
+/* Odoo 19 : styles forts appliqués à l'espace de contenu chargé */
+.o_action_manager {
+  --saf-page-accent: #24436f;
+  --saf-page-soft: #edf2f8;
+}
+
+.o_action_manager:has(.o_saf_theme_fleet),
+.o_action_manager:has(.o_saf_theme_fleet) ~ * {
+  --saf-page-accent: #3266a5;
+  --saf-page-soft: #edf4fc;
+}
+
+.o_action_manager:has(.o_saf_theme_transport) {
+  --saf-page-accent: #7964bd;
+  --saf-page-soft: #f3effb;
+}
+
+.o_action_manager:has(.o_saf_theme_fuel) {
+  --saf-page-accent: #159c9a;
+  --saf-page-soft: #eaf8f7;
+}
+
+.o_action_manager:has(.o_saf_theme_maintenance) {
+  --saf-page-accent: #f28b2e;
+  --saf-page-soft: #fff2e7;
+}
+
+.o_action_manager:has(.o_saf_theme_stock) {
+  --saf-page-accent: #4d7c0f;
+  --saf-page-soft: #f1f7e8;
+}
+
+.o_action_manager:has(.o_saf_theme_hr) {
+  --saf-page-accent: #26966b;
+  --saf-page-soft: #edf8f3;
+}
+
+.o_action_manager:has(.o_saf_theme_finance) {
+  --saf-page-accent: #0f766e;
+  --saf-page-soft: #eaf6f4;
+}
+
+.o_action_manager:has(.o_saf_theme_report) {
+  --saf-page-accent: #24436f;
+  --saf-page-soft: #edf2f8;
+}
+
+.o_action_manager:has(.o_saf_theme_config) {
+  --saf-page-accent: #64748b;
+  --saf-page-soft: #f1f4f7;
+}
+
+.o_action_manager .o_control_panel {
+  margin: 0;
+  padding: 14px 18px;
+  background: #fff;
+  border-top: 5px solid var(--saf-page-accent);
+  border-bottom: 1px solid #e5eaf1;
+  box-shadow: 0 4px 14px rgba(22, 39, 67, .06);
+}
+
+.o_action_manager .o_control_panel .o_breadcrumb,
+.o_action_manager .o_control_panel .breadcrumb {
+  color: var(--saf-page-accent);
+  font-weight: 750;
+}
+
+.o_action_manager .o_control_panel .btn-primary,
+.o_action_manager .o_control_panel .o-dropdown--header .btn-primary,
+.o_action_manager .o_form_buttons_edit .btn-primary,
+.o_action_manager .o_form_buttons_save {
+  background: var(--saf-page-accent) !important;
+  border-color: var(--saf-page-accent) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 3px 8px rgba(22, 39, 67, .16);
+}
+
+.o_action_manager .o_control_panel .btn-primary:hover {
+  filter: brightness(.92);
+}
+
+.o_action_manager .o_content {
+  background: #f4f6fa;
+}
+
+.o_action_manager .o_list_view {
+  margin: 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dde5ef;
+  border-top: 4px solid var(--saf-page-accent);
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(22, 39, 67, .08);
+}
+
+.o_action_manager .o_list_view .o_list_table thead th {
+  height: 46px;
+  background: var(--saf-page-soft);
+  color: var(--saf-page-accent);
+  border-bottom: 1px solid #dfe5ed;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.o_action_manager .o_list_view .o_list_table tbody td {
+  height: 46px;
+  border-bottom-color: #edf0f4;
+}
+
+.o_action_manager .o_list_view .o_list_table tbody tr:hover > td {
+  background: var(--saf-page-soft);
+}
+
+.o_action_manager .o_list_view .o_list_empty {
+  min-height: 330px;
+  background:
+    radial-gradient(circle at 50% 42%, var(--saf-page-soft) 0 86px, transparent 87px),
+    #fff;
+  border-radius: 10px;
+  color: #52617a;
+}
+
+.o_action_manager .o_list_view .o_list_empty .o_empty_title,
+.o_action_manager .o_list_view .o_list_empty .o_empty_info {
+  color: #17233c;
+}
+
+.o_action_manager .o_form_view {
+  margin: 18px;
+  background: #fff;
+  border: 1px solid #dde5ef;
+  border-top: 4px solid var(--saf-page-accent);
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(22, 39, 67, .08);
+}
+
+.o_action_manager .o_form_view .o_form_sheet_bg {
+  background: #f4f6fa;
+}
+
+.o_action_manager .o_form_view .o_form_sheet {
+  border-left: 4px solid var(--saf-page-accent);
+}
+
+.o_action_manager .o_form_view .o_form_statusbar {
+  border-bottom: 1px solid #edf0f4;
+}
+
+.o_action_manager .o_form_view .o_field_selection select,
+.o_action_manager .o_form_view .o_field_char input,
+.o_action_manager .o_form_view .o_field_float input,
+.o_action_manager .o_form_view .o_field_integer input,
+.o_action_manager .o_form_view .o_field_text textarea,
+.o_action_manager .o_form_view .o_field_date input {
+  border-radius: 7px;
+  border-color: #d4dde8;
+}
+
+.o_action_manager .o_form_view .o_field_selection select:focus,
+.o_action_manager .o_form_view .o_field_char input:focus,
+.o_action_manager .o_form_view .o_field_float input:focus,
+.o_action_manager .o_form_view .o_field_integer input:focus,
+.o_action_manager .o_form_view .o_field_text textarea:focus,
+.o_action_manager .o_form_view .o_field_date input:focus {
+  border-color: var(--saf-page-accent);
+  box-shadow: 0 0 0 2px var(--saf-page-soft);
+}
+
+@media (max-width: 768px) {
+  .o_action_manager .o_control_panel {
+    padding: 10px 8px;
+  }
+
+  .o_action_manager .o_list_view,
+  .o_action_manager .o_form_view {
+    margin: 8px;
+  }
+}
+
+.o-mail-Chatter-topbar {
+  min-height: 48px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: linear-gradient(100deg, #f3f6fb, #fff 72%);
+  border: 1px solid #e1e8f0;
+  border-radius: 12px;
+
+  > button[aria-label="Search Messages"],
+  .o-mail-Chatter-attachFiles,
+  .o-mail-Followers-button {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 50% !important;
+    text-decoration: none;
+    transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(22, 39, 67, .14);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #24436f;
+      outline-offset: 2px;
+    }
+  }
+
+  > button[aria-label="Search Messages"] {
+    color: #2456a6 !important;
+    background: #edf4ff !important;
+    border-color: #d7e5fa !important;
+  }
+
+  .o-mail-Chatter-attachFiles {
+    color: #b65c0b !important;
+    background: #fff3e5 !important;
+    border-color: #ffe0bd !important;
+  }
+
+  .o-mail-Followers-button {
+    color: #6941a5 !important;
+    background: #f3edff !important;
+    border-color: #e4d8fb !important;
+
+    .o-mail-Followers-counter {
+      min-width: 16px;
+      padding: 1px 4px;
+      color: #fff;
+      background: #6941a5;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+  }
+}

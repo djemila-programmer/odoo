@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DONNÉES FICTIVES DE DÉMONSTRATION : toutes les entrées portent le préfixe [DEMO]. -->
+<odoo noupdate="1">
+    <!-- Chauffeurs -->
+    <record id="demo_driver_1" model="saf.driver"><field name="name">[DEMO] Chauffeur Un</field><field name="site">ouaga</field><field name="state">active</field><field name="hire_date" eval="(DateTime.today() - relativedelta(years=2)).strftime('%Y-%m-%d')"/><field name="debt">25000</field></record>
+    <record id="demo_driver_2" model="saf.driver"><field name="name">[DEMO] Chauffeur Deux</field><field name="site">bobo</field><field name="state">active</field><field name="hire_date" eval="(DateTime.today() - relativedelta(years=1)).strftime('%Y-%m-%d')"/></record>
+    <record id="demo_driver_3" model="saf.driver"><field name="name">[DEMO] Chauffeur Trois</field><field name="site">abidjan</field><field name="state">bench</field></record>
+    <record id="demo_driver_4" model="saf.driver"><field name="name">[DEMO] Candidat Quatre</field><field name="state">applicant</field></record>
+
+    <!-- Camions -->
+    <record id="demo_vehicle_1" model="saf.vehicle"><field name="name">[DEMO] 00 AA 0001</field><field name="brand">mercedes</field><field name="site">ouaga</field><field name="capacity">30</field><field name="driver_id" ref="demo_driver_1"/></record>
+    <record id="demo_vehicle_2" model="saf.vehicle"><field name="name">[DEMO] 00 AA 0002</field><field name="brand">sinotruk</field><field name="site">bobo</field><field name="capacity">35</field><field name="driver_id" ref="demo_driver_2"/></record>
+    <record id="demo_vehicle_3" model="saf.vehicle"><field name="name">[DEMO] 00 AA 0003</field><field name="brand">mercedes</field><field name="site">abidjan</field><field name="state">immobilised</field><field name="immobilisation_reason">Panne de boîte de vitesses (démo)</field></record>
+
+    <!-- Fournisseurs -->
+    <record id="demo_sup_sofao" model="saf.supplier"><field name="name">[DEMO] SOFAO GROUPE</field><field name="kind">sofao</field></record>
+    <record id="demo_sup_socodifa" model="saf.supplier"><field name="name">[DEMO] SOCODIFA</field><field name="kind">socodifa</field></record>
+    <record id="demo_sup_sitarail" model="saf.supplier"><field name="name">[DEMO] SITARAIL</field><field name="kind">sitarail</field></record>
+    <record id="demo_sup_sonabhy" model="saf.supplier"><field name="name">[DEMO] SONABHY</field><field name="kind">sonabhy</field></record>
+    <record id="demo_sup_automaster" model="saf.supplier"><field name="name">[DEMO] Auto Master</field><field name="kind">automaster</field></record>
+    <record id="demo_sup_other" model="saf.supplier"><field name="name">[DEMO] Fournisseur divers</field><field name="kind">other</field></record>
+
+    <!-- Voyages (mois précédent) -->
+    <record id="demo_trip_1" model="saf.trip"><field name="vehicle_id" ref="demo_vehicle_1"/><field name="client">saf</field><field name="loading_site">abidjan</field><field name="load_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-05')"/><field name="destination">[DEMO] Ouagadougou</field><field name="crossed_border" eval="True"/><field name="unloaded" eval="True"/><field name="revenue">3500000</field></record>
+    <record id="demo_trip_2" model="saf.trip"><field name="vehicle_id" ref="demo_vehicle_2"/><field name="client">socodifa</field><field name="loading_site">abidjan</field><field name="load_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-08')"/><field name="destination">[DEMO] Bobo-Dioulasso</field><field name="crossed_border" eval="True"/><field name="revenue">3200000</field></record>
+    <record id="demo_trip_3" model="saf.trip"><field name="vehicle_id" ref="demo_vehicle_1"/><field name="client">socodifa</field><field name="loading_site">ouaga</field><field name="load_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-12')"/><field name="is_local" eval="True"/><field name="to_socodifa_warehouse" eval="True"/><field name="unloaded" eval="True"/><field name="revenue">450000</field></record>
+
+    <!-- Bons de sortie -->
+    <record id="demo_voucher_1" model="saf.voucher"><field name="vehicle_id" ref="demo_vehicle_1"/><field name="site">ouaga</field><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-04')"/><field name="value">150000</field><field name="loaded" eval="True"/></record>
+    <record id="demo_voucher_2" model="saf.voucher"><field name="vehicle_id" ref="demo_vehicle_2"/><field name="site">bobo</field><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-07')"/><field name="value">120000</field><field name="loaded" eval="False"/></record>
+
+    <!-- Carburant -->
+    <record id="demo_fuel_1" model="saf.fuel"><field name="vehicle_id" ref="demo_vehicle_1"/><field name="site">abidjan</field><field name="source">station</field><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-05')"/><field name="liters">600</field><field name="amount">540000</field></record>
+    <record id="demo_fuel_2" model="saf.fuel"><field name="vehicle_id" ref="demo_vehicle_2"/><field name="site">bobo</field><field name="source">sonabhy</field><field name="sonabhy_ref">[DEMO] BN-001</field><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-09')"/><field name="liters">500</field><field name="amount">450000</field></record>
+
+    <!-- Maintenance -->
+    <record id="demo_maint_1" model="saf.maintenance"><field name="name">[DEMO] Vidange</field><field name="vehicle_id" ref="demo_vehicle_1"/><field name="site">abidjan</field><field name="kind">oil_change</field><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-10')"/><field name="supplier_id" ref="demo_sup_automaster"/><field name="cost">85000</field></record>
+    <record id="demo_maint_2" model="saf.maintenance"><field name="name">[DEMO] Réparation freins</field><field name="vehicle_id" ref="demo_vehicle_2"/><field name="site">bobo</field><field name="kind">repair</field><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-15')"/><field name="cost">220000</field></record>
+
+    <!-- Pneus et stocks -->
+    <record id="demo_tire_1" model="saf.tire.usage"><field name="vehicle_id" ref="demo_vehicle_1"/><field name="site">ouaga</field><field name="quantity">2</field><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-11')"/></record>
+    <record id="demo_tire_2" model="saf.tire.usage"><field name="vehicle_id" ref="demo_vehicle_2"/><field name="site">bobo</field><field name="quantity">4</field><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-16')"/></record>
+    <record id="demo_stock_1" model="saf.stock.item"><field name="name">[DEMO] Pneu 315/80 R22.5</field><field name="kind">tire</field><field name="site">ouaga</field><field name="quantity">12</field><field name="min_quantity">4</field></record>
+    <record id="demo_stock_2" model="saf.stock.item"><field name="name">[DEMO] Pneu 315/80 R22.5</field><field name="kind">tire</field><field name="site">bobo</field><field name="quantity">3</field><field name="min_quantity">4</field></record>
+    <record id="demo_stock_3" model="saf.stock.item"><field name="name">[DEMO] Filtre à huile</field><field name="kind">filter</field><field name="site">ouaga</field><field name="quantity">20</field></record>
+    <record id="demo_stock_4" model="saf.stock.item"><field name="name">[DEMO] Plaquettes de frein</field><field name="kind">part</field><field name="site">bobo</field><field name="quantity">8</field></record>
+
+    <!-- Incidents -->
+    <record id="demo_inc_1" model="saf.incident"><field name="name">[DEMO] Accrochage léger</field><field name="kind">accident</field><field name="vehicle_id" ref="demo_vehicle_1"/><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-18')"/></record>
+    <record id="demo_inc_2" model="saf.incident"><field name="name">[DEMO] Manquant de carburant</field><field name="kind">shortage</field><field name="driver_id" ref="demo_driver_1"/><field name="amount">25000</field><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-20')"/></record>
+
+    <!-- Factures et trésorerie -->
+    <record id="demo_inv_1" model="saf.invoice"><field name="name">[DEMO] F-SOFAO-001</field><field name="supplier_id" ref="demo_sup_sofao"/><field name="amount">1200000</field><field name="invoice_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-03')"/></record>
+    <record id="demo_inv_2" model="saf.invoice"><field name="name">[DEMO] F-SOCODIFA-001</field><field name="supplier_id" ref="demo_sup_socodifa"/><field name="amount">800000</field><field name="paid_amount">300000</field><field name="invoice_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-06')"/></record>
+    <record id="demo_inv_3" model="saf.invoice"><field name="name">[DEMO] PREFIN-OUAGA</field><field name="supplier_id" ref="demo_sup_socodifa"/><field name="invoice_type">prefinancing</field><field name="site">ouaga</field><field name="amount">2000000</field><field name="invoice_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-02')"/></record>
+    <record id="demo_inv_4" model="saf.invoice"><field name="name">[DEMO] F-AUTOMASTER-001</field><field name="supplier_id" ref="demo_sup_automaster"/><field name="amount">85000</field><field name="paid_amount">85000</field><field name="invoice_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-10')"/></record>
+    <record id="demo_cash_1" model="saf.cash.position"><field name="date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-25 19:00:00')"/><field name="cash_balance">750000</field><field name="bank_balance">6400000</field><field name="note">[DEMO]</field></record>
+</odoo>

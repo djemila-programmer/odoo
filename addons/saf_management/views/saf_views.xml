@@ -1,0 +1,238 @@
+<odoo>
+
+  <record id="view_saf_site_list" model="ir.ui.view">
+    <field name="name">saf_site.list</field><field name="model">saf.site</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_config"><field name="name"/><field name="code"/><field name="city"/><field name="country"/><field name="manager_id"/><field name="active"/></list></field>
+  </record>
+  <record id="view_saf_site_form" model="ir.ui.view">
+    <field name="name">saf_site.form</field><field name="model">saf.site</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_config"><sheet><group><field name="name"/><field name="code"/><field name="city"/><field name="country"/><field name="manager_id"/><field name="active"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_site" model="ir.actions.act_window">
+    <field name="name">Sites</field><field name="res_model">saf.site</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_vehicle_list" model="ir.ui.view">
+    <field name="name">saf_vehicle.list</field><field name="model">saf.vehicle</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_fleet"><field name="name"/><field name="brand"/><field name="model_name"/><field name="site_id"/><field name="state"/><field name="driver_id"/><field name="mileage"/></list></field>
+  </record>
+  <record id="view_saf_vehicle_form" model="ir.ui.view">
+    <field name="name">saf_vehicle.form</field><field name="model">saf.vehicle</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_fleet"><sheet><group><field name="name"/><field name="brand"/><field name="model_name"/><field name="site_id"/><field name="state"/><field name="driver_id"/><field name="mileage"/><field name="insurance_expiry"/><field name="technical_visit_expiry"/><field name="note"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_vehicle" model="ir.actions.act_window">
+    <field name="name">Parc automobile</field><field name="res_model">saf.vehicle</field><field name="view_mode">list,form</field><field name="domain">[]</field>
+  </record>
+
+  <record id="view_saf_driver_list" model="ir.ui.view">
+    <field name="name">saf_driver.list</field><field name="model">saf.driver</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_hr"><field name="name"/><field name="phone"/><field name="site_id"/><field name="state"/><field name="hire_date"/><field name="license_expiry"/></list></field>
+  </record>
+  <record id="view_saf_driver_form" model="ir.ui.view">
+    <field name="name">saf_driver.form</field><field name="model">saf.driver</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_hr"><sheet><group><field name="name"/><field name="employee_code"/><field name="phone"/><field name="site_id"/><field name="state"/><field name="hire_date"/><field name="resignation_date"/><field name="license_number"/><field name="license_expiry"/><field name="advance_balance"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_driver" model="ir.actions.act_window">
+    <field name="name">Chauffeurs</field><field name="res_model">saf.driver</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_trip_list" model="ir.ui.view">
+    <field name="name">saf_trip.list</field><field name="model">saf.trip</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_transport"><field name="name"/><field name="vehicle_id"/><field name="driver_id"/><field name="site_id"/><field name="trip_type"/><field name="destination"/><field name="departure_date"/><field name="state"/><field name="crossed_niangoloko"/><field name="sale_order_id" groups="sales_team.group_sale_salesman,base.group_system"/></list></field>
+  </record>
+  <record id="view_saf_trip_form" model="ir.ui.view">
+    <field name="name">saf_trip.form</field><field name="model">saf.trip</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_transport"><sheet><group><field name="name"/><field name="reference"/><field name="vehicle_id"/><field name="driver_id"/><field name="site_id"/><field name="customer"/><field name="sale_order_id" groups="sales_team.group_sale_salesman,base.group_system"/><field name="invoice_ids" groups="account.group_account_invoice,base.group_system" widget="many2many_tags"/><field name="trip_type"/><field name="destination"/><field name="departure_date"/><field name="arrival_date"/><field name="state"/><field name="crossed_niangoloko"/><field name="crossing_date"/><field name="local_socodifa_warehouse"/><field name="unloaded"/><field name="revenue"/><field name="notes"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_trip" model="ir.actions.act_window">
+    <field name="name">Voyages</field><field name="res_model">saf.trip</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_loading_list" model="ir.ui.view">
+    <field name="name">saf_loading.list</field><field name="model">saf.loading</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_transport"><field name="name"/><field name="loading_date"/><field name="site_id"/><field name="vehicle_id"/><field name="account"/><field name="is_exit_voucher"/><field name="is_loaded"/><field name="voucher_value"/></list></field>
+  </record>
+  <record id="view_saf_loading_form" model="ir.ui.view">
+    <field name="name">saf_loading.form</field><field name="model">saf.loading</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_transport"><sheet><group><field name="name"/><field name="loading_date"/><field name="site_id"/><field name="vehicle_id"/><field name="trip_id"/><field name="account"/><field name="customer"/><field name="is_exit_voucher"/><field name="voucher_value"/><field name="is_loaded"/><field name="quantity"/><field name="notes"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_loading" model="ir.actions.act_window">
+    <field name="name">Chargements et bons</field><field name="res_model">saf.loading</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_fuel_list" model="ir.ui.view">
+    <field name="name">saf_fuel.list</field><field name="model">saf.fuel</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_fuel"><field name="name"/><field name="date"/><field name="site_id"/><field name="vehicle_id"/><field name="supplier"/><field name="liters"/><field name="unit_price"/><field name="amount"/><field name="voucher_count"/><field name="purchase_order_id" groups="purchase.group_purchase_user,base.group_system"/></list></field>
+  </record>
+  <record id="view_saf_fuel_form" model="ir.ui.view">
+    <field name="name">saf_fuel.form</field><field name="model">saf.fuel</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_fuel"><sheet><group><field name="name"/><field name="date"/><field name="site_id"/><field name="vehicle_id"/><field name="trip_id"/><field name="purchase_order_id" groups="purchase.group_purchase_user,base.group_system"/><field name="supplier"/><field name="fuel_type"/><field name="liters"/><field name="unit_price"/><field name="amount"/><field name="voucher_count"/><field name="account"/><field name="shortage_liters"/><field name="notes"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_fuel" model="ir.actions.act_window">
+    <field name="name">Carburant</field><field name="res_model">saf.fuel</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_maintenance_list" model="ir.ui.view">
+    <field name="name">saf_maintenance.list</field><field name="model">saf.maintenance</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_maintenance"><field name="name"/><field name="date"/><field name="site_id"/><field name="vehicle_id"/><field name="maintenance_type"/><field name="provider"/><field name="amount"/><field name="immobilized"/><field name="purchase_order_id" groups="purchase.group_purchase_user,base.group_system"/></list></field>
+  </record>
+  <record id="view_saf_maintenance_form" model="ir.ui.view">
+    <field name="name">saf_maintenance.form</field><field name="model">saf.maintenance</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_maintenance"><sheet><group><field name="name"/><field name="date"/><field name="site_id"/><field name="vehicle_id"/><field name="maintenance_type"/><field name="provider"/><field name="purchase_order_id" groups="purchase.group_purchase_user,base.group_system"/><field name="amount"/><field name="immobilized"/><field name="start_date"/><field name="end_date"/><field name="mileage"/><field name="notes"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_maintenance" model="ir.actions.act_window">
+    <field name="name">Maintenance</field><field name="res_model">saf.maintenance</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_stock_item_list" model="ir.ui.view">
+    <field name="name">saf_stock_item.list</field><field name="model">saf.stock.item</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_stock"><field name="name"/><field name="code"/><field name="category"/><field name="site_id"/><field name="quantity"/><field name="minimum_qty"/><field name="unit"/></list></field>
+  </record>
+  <record id="view_saf_stock_item_form" model="ir.ui.view">
+    <field name="name">saf_stock_item.form</field><field name="model">saf.stock.item</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_stock"><sheet><group><field name="name"/><field name="code"/><field name="category"/><field name="site_id"/><field name="quantity"/><field name="minimum_qty"/><field name="unit"/><field name="location"/><field name="active"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_stock_item" model="ir.actions.act_window">
+    <field name="name">Articles magasin</field><field name="res_model">saf.stock.item</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_stock_move_list" model="ir.ui.view">
+    <field name="name">saf_stock_move.list</field><field name="model">saf.stock.move</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_stock"><field name="name"/><field name="date"/><field name="item_id"/><field name="move_type"/><field name="quantity"/><field name="vehicle_id"/><field name="purchase_order_id" groups="purchase.group_purchase_user,base.group_system"/><field name="stock_move_id" groups="stock.group_stock_user,base.group_system"/></list></field>
+  </record>
+  <record id="view_saf_stock_move_form" model="ir.ui.view">
+    <field name="name">saf_stock_move.form</field><field name="model">saf.stock.move</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_stock"><sheet><group><field name="name"/><field name="date"/><field name="item_id"/><field name="move_type"/><field name="quantity"/><field name="vehicle_id"/><field name="maintenance_id"/><field name="purchase_order_id" groups="purchase.group_purchase_user,base.group_system"/><field name="stock_move_id" groups="stock.group_stock_user,base.group_system"/><field name="notes"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_stock_move" model="ir.actions.act_window">
+    <field name="name">Mouvements de stock</field><field name="res_model">saf.stock.move</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_accident_list" model="ir.ui.view">
+    <field name="name">saf_accident.list</field><field name="model">saf.accident</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_maintenance"><field name="name"/><field name="date"/><field name="site_id"/><field name="vehicle_id"/><field name="driver_id"/><field name="severity"/><field name="state"/></list></field>
+  </record>
+  <record id="view_saf_accident_form" model="ir.ui.view">
+    <field name="name">saf_accident.form</field><field name="model">saf.accident</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_maintenance"><sheet><group><field name="name"/><field name="date"/><field name="site_id"/><field name="vehicle_id"/><field name="driver_id"/><field name="location"/><field name="severity"/><field name="estimated_cost"/><field name="state"/><field name="description"/><field name="action_taken"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_accident" model="ir.actions.act_window">
+    <field name="name">Accidents et incidents</field><field name="res_model">saf.accident</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_hr_event_list" model="ir.ui.view">
+    <field name="name">saf_hr_event.list</field><field name="model">saf.hr.event</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_hr"><field name="name"/><field name="date"/><field name="driver_id"/><field name="event_type"/><field name="state"/></list></field>
+  </record>
+  <record id="view_saf_hr_event_form" model="ir.ui.view">
+    <field name="name">saf_hr_event.form</field><field name="model">saf.hr.event</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_hr"><sheet><group><field name="name"/><field name="date"/><field name="driver_id"/><field name="event_type"/><field name="state"/><field name="reason"/><field name="attachment_ids"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_hr_event" model="ir.actions.act_window">
+    <field name="name">Événements RH</field><field name="res_model">saf.hr.event</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_finance_entry_list" model="ir.ui.view">
+    <field name="name">saf_finance_entry.list</field><field name="model">saf.finance.entry</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_finance"><field name="name"/><field name="date"/><field name="site_id"/><field name="entry_type"/><field name="partner_name"/><field name="amount"/><field name="payment_method"/><field name="account"/></list></field>
+  </record>
+  <record id="view_saf_finance_entry_form" model="ir.ui.view">
+    <field name="name">saf_finance_entry.form</field><field name="model">saf.finance.entry</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_finance"><sheet><group><field name="name"/><field name="date"/><field name="site_id"/><field name="entry_type"/><field name="partner_name"/><field name="amount"/><field name="payment_method"/><field name="account"/><field name="reference"/><field name="notes"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_finance_entry" model="ir.actions.act_window">
+    <field name="name">Trésorerie et charges</field><field name="res_model">saf.finance.entry</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_invoice_list" model="ir.ui.view">
+    <field name="name">saf_invoice.list</field><field name="model">saf.invoice</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_finance"><field name="name"/><field name="invoice_date"/><field name="partner_name"/><field name="partner_type"/><field name="amount_total"/><field name="amount_paid"/><field name="amount_due"/><field name="state"/><field name="account_move_id" groups="account.group_account_invoice,base.group_system"/></list></field>
+  </record>
+  <record id="view_saf_invoice_form" model="ir.ui.view">
+    <field name="name">saf_invoice.form</field><field name="model">saf.invoice</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_finance"><sheet><group><field name="name"/><field name="invoice_date"/><field name="due_date"/><field name="partner_name"/><field name="partner_type"/><field name="amount_total"/><field name="amount_paid"/><field name="amount_due"/><field name="site_id"/><field name="state"/><field name="account_move_id" groups="account.group_account_invoice,base.group_system"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_invoice" model="ir.actions.act_window">
+    <field name="name">Factures et créances</field><field name="res_model">saf.invoice</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_monthly_report_list" model="ir.ui.view">
+    <field name="name">saf_monthly_report.list</field><field name="model">saf.monthly.report</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_report"><field name="name"/><field name="date_from"/><field name="date_to"/><field name="state"/><field name="responsible_id"/></list></field>
+  </record>
+  <record id="view_saf_monthly_report_form" model="ir.ui.view">
+    <field name="name">saf_monthly_report.form</field><field name="model">saf.monthly.report</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_report"><sheet><group><field name="name"/><field name="date_from"/><field name="date_to"/><field name="site_ids"/><field name="responsible_id"/><field name="state"/><field name="notes"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_monthly_report" model="ir.actions.act_window">
+    <field name="name">Rapports mensuels</field><field name="res_model">saf.monthly.report</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_saf_report_indicator_list" model="ir.ui.view">
+    <field name="name">saf_report_indicator.list</field><field name="model">saf.report.indicator</field>
+    <field name="arch" type="xml"><list class="o_saf_list o_saf_theme_report"><field name="code"/><field name="label"/><field name="value"/><field name="unit"/><field name="source_note"/></list></field>
+  </record>
+  <record id="view_saf_report_indicator_form" model="ir.ui.view">
+    <field name="name">saf_report_indicator.form</field><field name="model">saf.report.indicator</field>
+    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_report"><sheet><group><field name="report_id"/><field name="code"/><field name="label"/><field name="value"/><field name="unit"/><field name="source_note"/></group></sheet><chatter/></form></field>
+  </record>
+  <record id="action_saf_report_indicator" model="ir.actions.act_window">
+    <field name="name">Indicateurs calculés</field><field name="res_model">saf.report.indicator</field><field name="view_mode">list,form</field>
+  </record>
+
+  <record id="view_sale_order_form_saf_links" model="ir.ui.view">
+    <field name="name">sale.order.form.saf.links</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Logistique SAF" groups="sales_team.group_sale_salesman,base.group_system">
+          <field name="saf_trip_ids" readonly="1">
+            <list><field name="name"/><field name="vehicle_id"/><field name="driver_id"/><field name="departure_date"/><field name="destination"/><field name="state"/></list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_purchase_order_form_saf_links" model="ir.ui.view">
+    <field name="name">purchase.order.form.saf.links</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Opérations SAF" groups="purchase.group_purchase_user,base.group_system">
+          <group>
+            <field name="saf_fuel_ids" readonly="1">
+              <list><field name="name"/><field name="date"/><field name="vehicle_id"/><field name="liters"/><field name="amount"/></list>
+            </field>
+            <field name="saf_maintenance_ids" readonly="1">
+              <list><field name="name"/><field name="date"/><field name="vehicle_id"/><field name="maintenance_type"/><field name="amount"/></list>
+            </field>
+            <field name="saf_stock_move_ids" readonly="1">
+              <list><field name="name"/><field name="date"/><field name="item_id"/><field name="move_type"/><field name="quantity"/></list>
+            </field>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_account_move_form_saf_links" model="ir.ui.view">
+    <field name="name">account.move.form.saf.links</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Opérations SAF" groups="account.group_account_invoice,base.group_system" invisible="move_type not in ('out_invoice', 'in_invoice')">
+          <group>
+            <field name="saf_trip_ids" widget="many2many_tags"/>
+            <field name="saf_invoice_ids" readonly="1">
+              <list><field name="name"/><field name="partner_name"/><field name="amount_total"/><field name="amount_due"/></list>
+            </field>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

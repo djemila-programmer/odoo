@@ -1,0 +1,28 @@
+<odoo>
+  <record id="module_category_saf_management" model="ir.module.category">
+    <field name="name">Gestion SAF</field>
+    <field name="sequence">2</field>
+  </record>
+  <record id="group_privilege_saf_management" model="res.groups.privilege">
+    <field name="name">Gestion SAF</field>
+    <field name="category_id" ref="saf_management.module_category_saf_management"/>
+    <field name="sequence">2</field>
+  </record>
+  <record id="group_saf_user" model="res.groups">
+    <field name="name">SAF / Utilisateur</field>
+    <field name="sequence">10</field>
+    <field name="privilege_id" ref="saf_management.group_privilege_saf_management"/>
+  </record>
+  <record id="group_saf_site_manager" model="res.groups">
+    <field name="name">SAF / Responsable de site</field>
+    <field name="sequence">20</field>
+    <field name="privilege_id" ref="saf_management.group_privilege_saf_management"/>
+    <field name="implied_ids" eval="[(4, ref('saf_management.group_saf_user'))]"/>
+  </record>
+  <record id="group_saf_director" model="res.groups">
+    <field name="name">SAF / Direction</field>
+    <field name="sequence">30</field>
+    <field name="privilege_id" ref="saf_management.group_privilege_saf_management"/>
+    <field name="implied_ids" eval="[(4, ref('saf_management.group_saf_site_manager'))]"/>
+  </record>
+</odoo>

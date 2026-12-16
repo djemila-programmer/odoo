@@ -1,0 +1,5 @@
+<odoo noupdate="1">
+  <record id="site_ouagadougou" model="saf.site"><field name="name">Ouagadougou</field><field name="code">OUA</field><field name="city">Ouagadougou</field><field name="country">Burkina Faso</field></record>
+  <record id="site_bobo" model="saf.site"><field name="name">Bobo-Dioulasso</field><field name="code">BOB</field><field name="city">Bobo-Dioulasso</field><field name="country">Burkina Faso</field></record>
+  <record id="site_abidjan" model="saf.site"><field name="name">Abidjan</field><field name="code">ABJ</field><field name="city">Abidjan</field><field name="country">Côte d'Ivoire</field></record>
+</odoo>

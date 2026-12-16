@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_saf_driver_list" model="ir.ui.view">
+        <field name="name">saf.driver.list</field>
+        <field name="model">saf.driver</field>
+        <field name="arch" type="xml">
+            <list string="Chauffeurs">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="site"/>
+                <field name="hire_date" optional="show"/>
+                <field name="debt" sum="Total" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'"
+                       decoration-warning="state == 'bench'" decoration-info="state == 'applicant'"
+                       decoration-muted="state == 'resigned'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_saf_driver_kanban" model="ir.ui.view">
+        <field name="name">saf.driver.kanban</field>
+        <field name="model">saf.driver</field>
+        <field name="arch" type="xml">
+            <kanban class="o_saf_kanban" default_group_by="state">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex gap-3">
+                            <div class="saf-avatar"
+                                 t-att-class="record.state.raw_value == 'bench' and 'is-warn' or (record.state.raw_value == 'resigned' and 'is-mute' or '')">
+                                <i class="fa fa-user" title="Chauffeur" role="img"/>
+                            </div>
+                            <div class="flex-grow-1 overflow-hidden">
+                                <field name="name" class="fw-bold fs-5 d-block text-truncate"/>
+                                <div class="small text-muted" t-if="record.phone.raw_value">
+                                    <i class="fa fa-phone me-1" title="Téléphone" role="img"/><field name="phone"/>
+                                </div>
+                                <div class="small" t-if="record.site.raw_value">
+                                    <i class="fa fa-map-marker text-muted me-1" title="Site" role="img"/><field name="site"/>
+                                </div>
+                            </div>
+                        </div>
+                        <footer class="pt-2 mt-2 d-flex justify-content-between small text-muted">
+                            <span t-if="record.hire_date.raw_value"><i class="fa fa-calendar me-1" title="Recruté le" role="img"/><field name="hire_date"/></span>
+                            <span t-if="record.debt.raw_value > 0" class="text-danger fw-semibold">Créance : <field name="debt"/></span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_saf_driver_form" model="ir.ui.view">
+        <field name="name">saf.driver.form</field>
+        <field name="model">saf.driver</field>
+        <field name="arch" type="xml">
+            <form string="Chauffeur">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="applicant,active,bench,resigned"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_incidents" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="incident_count" widget="statinfo" string="Incidents"/>
+                        </button>
+                    </div>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Nom et prénoms"/></h1>
+                    </div>
+                    <group>
+                        <group string="Informations">
+                            <field name="phone"/>
+                            <field name="site"/>
+                            <field name="debt"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="application_date"/>
+                            <field name="hire_date"/>
+                            <field name="resignation_date" invisible="state != 'resigned'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Camions affectés" name="vehicles">
+                            <field name="vehicle_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="brand"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_saf_driver_search" model="ir.ui.view">
+        <field name="name">saf.driver.search</field>
+        <field name="model">saf.driver</field>
+        <field name="arch" type="xml">
+            <search string="Chauffeurs">
+                <field name="name"/>
+                <filter name="in_service" string="En service" domain="[('state', '=', 'active')]"/>
+                <filter name="bench" string="Banc de touche" domain="[('state', '=', 'bench')]"/>
+                <filter name="applicants" string="Candidats" domain="[('state', '=', 'applicant')]"/>
+                <filter name="resigned" string="Démissionnaires" domain="[('state', '=', 'resigned')]"/>
+                <filter name="with_debt" string="Avec créance" domain="[('debt', '>', 0)]"/>
+                <group>
+                    <filter name="group_state" string="Statut" context="{'group_by': 'state'}"/>
+                    <filter name="group_site" string="Site" context="{'group_by': 'site'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_saf_driver" model="ir.actions.act_window">
+        <field name="name">Chauffeurs</field>
+        <field name="res_model">saf.driver</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

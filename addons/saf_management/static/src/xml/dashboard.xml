@@ -1,0 +1,61 @@
+<templates xml:space="preserve">
+  <t t-name="saf_management.SafDashboard">
+    <div class="o_saf_dashboard p-4">
+      <div class="saf-hero mb-4">
+        <div>
+          <div class="saf-eyebrow">GESTION SAF · ODOO 19</div>
+          <h1>Tableau de bord</h1>
+          <p>Vue d'ensemble des activités du parc automobile et du transport.</p>
+        </div>
+        <div class="saf-hero-mark">SAF<span>+</span></div>
+      </div>
+      <div t-if="state.loading" class="alert alert-info">Chargement des indicateurs...</div>
+      <div t-else="">
+        <div class="row g-3 mb-4">
+          <t t-foreach="[
+            {label:'Camions totaux',value:state.vehicles,icon:'fa-truck',color:'blue'},
+            {label:'Camions actifs',value:state.activeVehicles,icon:'fa-check-circle',color:'green'},
+            {label:'Immobilisés',value:state.stopped,icon:'fa-pause-circle',color:'red'},
+            {label:'Chargements',value:state.loads,icon:'fa-box',color:'orange'},
+            {label:'Carburant (L)',value:Math.round(state.fuel).toLocaleString('fr-FR'),icon:'fa-tint',color:'teal'},
+            {label:'Dépenses de maintenance',value:Math.round(state.maintenance).toLocaleString('fr-FR'),icon:'fa-wrench',color:'purple'}
+          ]" t-as="kpi" t-key="kpi.label">
+            <div class="col-12 col-sm-6 col-xl-2">
+              <div t-att-class="'saf-kpi saf-'+kpi.color">
+                <div class="saf-kpi-icon"><i t-att-class="'fa '+kpi.icon"/></div>
+                <div class="saf-kpi-value"><t t-esc="kpi.value"/></div>
+                <div class="saf-kpi-label"><t t-esc="kpi.label"/></div>
+              </div>
+            </div>
+          </t>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-xl-7">
+            <div class="saf-panel">
+              <h3>Activité opérationnelle</h3>
+              <div class="saf-stat-line"><span>Voyages terminés</span><strong><t t-esc="state.trips"/></strong></div>
+              <div class="saf-stat-line"><span>Sites configurés</span><strong><t t-esc="state.sites.length"/></strong></div>
+              <div class="saf-site-pills">
+                <t t-foreach="state.sites" t-as="site" t-key="site.id"><span><t t-esc="site.name"/></span></t>
+              </div>
+              <p class="text-muted mt-3 mb-0">Les indicateurs évoluent avec les opérations réellement enregistrées dans Gestion SAF.</p>
+            </div>
+          </div>
+          <div class="col-12 col-xl-5">
+            <div class="saf-panel saf-alert-panel">
+              <h3>À surveiller</h3>
+              <div class="saf-alert"><i class="fa fa-exclamation-triangle"/> Vérifier les véhicules immobilisés et les échéances administratives.</div>
+              <div class="saf-alert"><i class="fa fa-cubes"/> Contrôler les seuils minimums du magasin.</div>
+              <div class="saf-alert"><i class="fa fa-file-text"/> Générer le rapport mensuel avant la clôture.</div>
+            </div>
+          </div>
+        </div>
+        <div class="saf-shortcuts mt-4">
+          <button class="btn btn-primary" t-on-click="() => open('saf.trip')">Gérer les voyages</button>
+          <button class="btn btn-primary" t-on-click="() => open('saf.fuel')">Saisir le carburant</button>
+          <button class="btn btn-primary" t-on-click="() => open('saf.monthly.report')">Rapport mensuel</button>
+        </div>
+      </div>
+    </div>
+  </t>
+</templates>

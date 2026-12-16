@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Le tableau de bord est un composant OWL (static/src/dashboard) alimenté par saf.dashboard.get_data -->
+    <record id="action_saf_dashboard_client" model="ir.actions.client">
+        <field name="name">Tableau de bord</field>
+        <field name="tag">saf_management.dashboard</field>
+    </record>
+</odoo>

@@ -1,4 +1,4 @@
-# SAF Management — Odoo 19
+# Gestion SAF — Odoo 19
 
 Module métier de gestion du parc automobile et des opérations de transport SAF.
 
@@ -11,7 +11,8 @@ Module métier de gestion du parc automobile et des opérations de transport SAF
 - Magasin : pneus, filtres et pièces de rechange par site.
 - RH : personnel, absences, lettres d'explication, recrutements, démissions.
 - Finances : caisse/banque, factures clients et fournisseurs, préfinancements, charges, créances chauffeurs.
-- Rapports : génération d'une synthèse mensuelle contenant les 50 indicateurs du questionnaire SAF.
+- Rapports : synthèse mensuelle des 50 numéros du questionnaire SAF (51 lignes, car le n° 35 apparaît deux fois dans le document d'origine).
+- Intégrations Odoo : liens avec les commandes de vente et d'achat, les mouvements de stock et les factures comptables. Ces liens ne créent, ne valident ni ne paient automatiquement des documents.
 
 ## Installation
 1. Utiliser une instance Odoo 19 (Community ou Enterprise) et PostgreSQL compatible.
@@ -20,22 +21,19 @@ Module métier de gestion du parc automobile et des opérations de transport SAF
 4. Redémarrer Odoo, mettre à jour la liste des applications puis installer **SAF Management**.
 5. Pour une base existante : `odoo-bin -d NOM_BASE -u saf_management --stop-after-init`.
 
-## Démonstration locale (Docker)
-Le fichier `docker-compose.yml` à la racine démarre PostgreSQL et Odoo 19.
-Exécuter `docker compose up -d`, puis ouvrir http://localhost:8069.
-Créer une base de données et installer le module.
+Le [guide d'installation](docs/GUIDE_INSTALLATION.md) décrit les scripts Windows et l'installation manuelle.
 
 ## Comptes et droits
-Les groupes SAF sont déclarés dans `security/security.xml` :
-- SAF / Utilisateur : saisie opérationnelle.
-- SAF / Responsable de site : gestion du site et validation opérationnelle.
-- SAF / Direction : accès complet et rapports.
+Les groupes SAF sont déclarés dans `addons/saf_management/security/security.xml` :
+- SAF / Utilisateur : consultation, création et modification des données SAF.
+- SAF / Responsable de site : hérite des droits Utilisateur; aucune restriction automatique par site n'est configurée.
+- SAF / Direction : hérite des rôles précédents et peut aussi supprimer les enregistrements.
 
-Les règles d'accès de base sont fournies. Elles doivent être adaptées à l'organigramme réel et aux exigences de confidentialité de SAF avant mise en production.
+Les rapports peuvent être validés par le groupe Direction. Les accès doivent être adaptés à l'organigramme réel et aux exigences de confidentialité de SAF avant mise en production.
 
 ## Données et indicateurs
-Le module ne pré-remplit pas de données financières ou opérationnelles réelles. Les chiffres du tableau de bord proviennent des enregistrements saisis.
-Les 50 indicateurs du questionnaire sont définis dans `docs/50_indicateurs.md`. Certains indicateurs sont calculés directement à partir des opérations; ceux qui nécessitent une pièce justificative ou une valeur de clôture disposent d'un champ de saisie dédié et sont signalés comme tels dans le rapport.
+Les trois sites (Ouagadougou, Bobo-Dioulasso et Abidjan) sont créés à l'installation. Aucune donnée financière ou opérationnelle n'est pré-remplie; les indicateurs du tableau de bord et des rapports proviennent des données saisies.
+Le rapport mensuel génère 51 lignes pour les 50 numéros du questionnaire, car le numéro 35 est répété dans le document source. Le détail des calculs figure dans [docs/50_indicateurs.md](docs/50_indicateurs.md).
 
 ## Limites et mise en production
-Ce ZIP est un livrable logiciel complet de première version, mais il ne constitue pas une certification Odoo. Il faut le tester sur une copie de la base SAF, confirmer les règles comptables/fiscales, les devises, les workflows d'approbation, les profils utilisateurs et les modèles de documents. Les intégrations GPS, SMS, banques, SONABHY et comptabilité légale ne sont pas activées automatiquement.
+Cette application doit être validée sur une base de test avant sa mise en production. Confirmer les règles comptables et fiscales, les devises, les workflows d'approbation, les profils utilisateurs et les modèles de documents. Les liens Odoo ne créent ni ne valident automatiquement les pièces comptables ou logistiques. Les exports SAF PDF/Excel, les intégrations GPS, SMS, banques et SONABHY ne sont pas inclus.

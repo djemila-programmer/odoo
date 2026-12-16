@@ -162,7 +162,40 @@
   </record>
   <record id="view_saf_monthly_report_form" model="ir.ui.view">
     <field name="name">saf_monthly_report.form</field><field name="model">saf.monthly.report</field>
-    <field name="arch" type="xml"><form class="o_saf_form o_saf_theme_report"><sheet><group><field name="name"/><field name="date_from"/><field name="date_to"/><field name="site_ids"/><field name="responsible_id"/><field name="state"/><field name="notes"/></group></sheet><chatter/></form></field>
+    <field name="arch" type="xml">
+      <form class="o_saf_form o_saf_theme_report">
+        <header>
+          <button name="action_generate" type="object" string="Générer les indicateurs" class="btn-primary" invisible="state != 'draft'"/>
+          <button name="action_validate" type="object" string="Valider" groups="saf_management.group_saf_director" invisible="state != 'draft'"/>
+          <button name="action_reset_draft" type="object" string="Remettre en brouillon" groups="saf_management.group_saf_director" invisible="state != 'validated'"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,validated"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="name" readonly="state == 'validated'"/>
+            <field name="date_from" readonly="state == 'validated'"/>
+            <field name="date_to" readonly="state == 'validated'"/>
+            <field name="site_ids" readonly="state == 'validated'"/>
+            <field name="responsible_id" readonly="state == 'validated'"/>
+            <field name="notes" readonly="state == 'validated'"/>
+          </group>
+          <notebook>
+            <page string="Indicateurs">
+              <field name="indicator_ids" readonly="state == 'validated'">
+                <list editable="bottom" create="0" delete="0">
+                  <field name="code" readonly="1"/>
+                  <field name="label" readonly="1"/>
+                  <field name="value"/>
+                  <field name="unit" readonly="1"/>
+                  <field name="source_note"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
   </record>
   <record id="action_saf_monthly_report" model="ir.actions.act_window">
     <field name="name">Rapports mensuels</field><field name="res_model">saf.monthly.report</field><field name="view_mode">list,form</field>

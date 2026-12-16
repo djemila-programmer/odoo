@@ -1,6 +1,6 @@
 # Les 50 indicateurs du questionnaire SAF
 
-Les intitulés ci-dessous suivent le questionnaire SAF retrouvé dans le dossier. Les calculs s'appuient sur les données saisies dans les modules. Les libellés et méthodes de calcul sont explicités pour éviter de présenter une estimation comme une donnée comptable certifiée.
+Les intitulés ci-dessous suivent le questionnaire SAF retrouvé dans le dossier. Il contient 50 numéros et 51 lignes, car le numéro 35 est répété. Les calculs s'appuient sur les données saisies dans les modules. Les méthodes sont explicitées pour ne pas présenter une estimation comme une donnée comptable certifiée.
 
 | N° | Indicateur | Source / méthode |
 |---:|---|---|
@@ -39,25 +39,26 @@ Les intitulés ci-dessous suivent le questionnaire SAF retrouvé dans le dossier
 | 33 | Camions dépotés | Voyages marqués dépotés |
 | 34 | Camions non dépotés | Voyages terminés non marqués dépotés |
 | 35 | Restes des pièces de rechange | Quantités stockées en catégorie pièces; détail disponible dans le magasin |
-| 36 | Accidents des camions SAF | Enregistrements accidents sur la période |
-| 37 | Camions immobilisés | Véhicules au statut immobilisé ou maintenance |
-| 38 | Nombre de chauffeurs SAF | Chauffeurs actifs et secours |
-| 39 | Absences des chauffeurs | Événements absence validés |
-| 40 | Lettres d'explication émises | Événements lettre d'explication |
-| 41 | Chauffeurs démissionnés | Événements démission |
-| 42 | Chauffeurs sur banc de touche | Chauffeurs statut secours |
-| 43 | Chauffeurs recrutés | Événements recrutement validés |
-| 44 | Demandes d'emploi en attente | Événements demande de recrutement en brouillon |
-| 45 | Effectif des camions SAF actifs | Véhicules actifs non immobilisés |
-| 46 | Manquants carburant ou marchandises | Mouvements financiers de type manquant |
-| 47 | Créancier total des chauffeurs | Somme des soldes chauffeur |
-| 48 | Salaires payés au personnel | Mouvements financiers de type salaire |
-| 49 | Charges totales SAF | Mouvements financiers de type dépense |
-| 50 | Résultat (CA - charges) | Recettes des voyages et mouvements de recette moins charges |
+| 35 | Accidents des camions SAF | Enregistrements accidents sur la période |
+| 36 | Camions immobilisés | Véhicules au statut immobilisé ou maintenance |
+| 37 | Nombre de chauffeurs SAF | Chauffeurs actifs et secours |
+| 38 | Absences des chauffeurs | Événements absence validés |
+| 39 | Lettres d'explication émises | Événements lettre d'explication |
+| 40 | Chauffeurs démissionnés | Événements démission |
+| 41 | Chauffeurs sur banc de touche | Chauffeurs statut secours |
+| 42 | Chauffeurs recrutés | Événements recrutement validés |
+| 43 | Demandes d'emploi en attente | Événements demande de recrutement en brouillon |
+| 44 | Effectif des camions SAF actifs | Véhicules actifs non immobilisés |
+| 45 | Manquants carburant ou marchandises | Mouvements financiers de type manquant |
+| 46 | Créancier total des chauffeurs | Somme des soldes chauffeur |
+| 47 | Salaires payés au personnel | Mouvements financiers de type salaire |
+| 48 | Charges totales SAF | Mouvements financiers de type dépense |
+| 49 | Chiffre d'affaires SAF | Recettes des voyages et mouvements de recette |
+| 50 | Résultat (CA - charges) | Chiffre d'affaires moins charges |
 
 ## Points à confirmer avec SAF avant exploitation officielle
-- Le questionnaire contient une numérotation répétée autour des lignes 35/36; les 50 lignes sont conservées en identifiants 01 à 50 pour le logiciel.
+- Le numéro 35 apparaît deux fois dans le questionnaire; les deux lignes gardent le code 35 dans le rapport (51 lignes au total).
 - Les indicateurs 18, 19 et 35 sont des stocks à date de clôture. Pour une vraie reconstitution historique, il faut faire un inventaire daté ou activer une valorisation des mouvements.
 - Les indicateurs 23 à 31 dépendent des règles de trésorerie, de facturation et du rapprochement comptable SAF.
-- L'indicateur 50 est le résultat CA moins charges; le rapport conserve ce libellé et affiche cette valeur calculée.
+- L'indicateur 49 est le chiffre d'affaires; l'indicateur 50 affiche le résultat calculé (CA moins charges).
 - Les montants sont exprimés dans la devise de la société Odoo. Configurer la devise de la société selon la comptabilité SAF.

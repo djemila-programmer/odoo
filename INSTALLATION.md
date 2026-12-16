@@ -9,6 +9,6 @@ Résumé :
 
 Installation manuelle (toutes plateformes) :
 ```
-python odoo-bin -c odoo.conf --addons-path=<vos addons>,<ce dossier>/addons -d saf_management -i saf_management [--with-demo]
+python odoo-bin -c odoo.conf --addons-path=<vos addons>,<ce dossier>/addons -d saf_management -i saf_management
 ```
-Prérequis : Odoo 19.0, PostgreSQL, wkhtmltopdf 0.12.6 (PDF), `pip install -r requirements.txt`.
+Prérequis : Odoo 19.0 et PostgreSQL. Le module n'ajoute pas de dépendance Python externe à celles d'Odoo.

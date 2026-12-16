@@ -1,5 +1,0 @@
-# Dépendances Python propres au module saf_management (en plus de celles d'Odoo 19)
-xlsxwriter>=3.0      # export Excel (déjà requis par Odoo)
-# Tests uniquement :
-openpyxl>=3.1        # lecture du fichier Excel exporté dans les tests
-requests>=2.31       # tools/test_live_server.py

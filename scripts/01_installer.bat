@@ -18,13 +18,8 @@ if errorlevel 1 ( echo ERREUR generation config & pause & exit /b 1 )
 echo.
 echo Version Odoo detectee : %ODOO_VERSION%
 echo Configuration SAF     : %CD%\config\saf_odoo.conf
-echo.
-set /p DEMO="Installer avec les DONNEES DE DEMONSTRATION fictives ([DEMO]) ? (O/N) : "
-set "DEMOFLAG="
-if /I "%DEMO%"=="O" set "DEMOFLAG=--with-demo"
-
 REM -i installe ; si la base existe deja, Odoo ajoute simplement le module (aucune suppression).
-"%ODOO_PYTHON%" "%ODOO_BIN%" -c "config\saf_odoo.conf" -d saf_management -i saf_management %DEMOFLAG% --stop-after-init
+"%ODOO_PYTHON%" "%ODOO_BIN%" -c "config\saf_odoo.conf" -d saf_management -i saf_management --stop-after-init
 if errorlevel 1 (
   echo.
   echo ERREUR pendant l'installation. Consultez les messages ci-dessus.

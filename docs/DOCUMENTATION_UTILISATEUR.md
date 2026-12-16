@@ -1,66 +1,45 @@
-# Documentation utilisateur — SAF MANAGEMENT
+# Guide utilisateur — Gestion SAF
 
-## Profils
-| Profil | Peut faire |
+## Profils et accès
+
+Les groupes sont attribués dans **Paramètres → Utilisateurs et sociétés → Utilisateurs**, section **Gestion SAF**.
+
+| Groupe | Droits SAF |
 |---|---|
-| **SAF / Utilisateur** | Consulter, créer et modifier les données SAF ; pas de suppression |
-| **SAF / Responsable de site** | Inclut les droits Utilisateur ; aucune restriction automatique par site n'est configurée |
-| **SAF / Direction** | Droits SAF complets, y compris suppression et accès à Configuration / Sites |
+| SAF / Utilisateur | Lire, créer et modifier les données SAF; pas de suppression |
+| SAF / Responsable de site | Hérite des droits Utilisateur. Aucun filtrage automatique par site n'est configuré |
+| SAF / Direction | Hérite des rôles précédents; peut supprimer et valider les rapports |
 
-Attribution : Paramètres → Utilisateurs et sociétés → Utilisateurs → ouvrir le compte → onglet *Droits d'accès* → descendre jusqu'à *Gestion SAF* → choisir le rôle SAF.
-Les rôles Odoo *User / Administrator* affichés en haut sont distincts des rôles SAF.
+Les droits Odoo Ventes, Achats, Inventaire et Comptabilité restent nécessaires pour accéder aux documents liés de ces applications.
 
-## Navigation (menu latéral)
-Tableau de bord · Parc automobile (Camions, Chauffeurs, Incidents) · Transport (Voyages, Bons de sortie) ·
-Carburant · Maintenance (Entretiens, Pneus utilisés, Stocks) · Fournisseurs (Fournisseurs, Factures) ·
-Finances (Trésorerie, Évolution CA/charges/résultat) · Rapports mensuels · Configuration (Administrateur).
+## Pages
 
-## Tableau de bord
-Bandeau d'accueil avec **filtres Mois / Année / Site** (Ouagadougou, Bobo-Dioulasso, Abidjan ou « Tous les sites »)
-et raccourcis (Nouveau rapport, Voyage, Carburant, Entretien, Facture).
-- **6 cartes** : camions totaux, actifs, immobilisés, chargements, carburant (L), dépenses totales (carburant + entretien),
-  avec l'évolution par rapport au mois précédent. Chaque carte ouvre la liste correspondante.
-- **Graphiques** : activité mensuelle (6 mois), répartition par site, situation financière (recettes / dépenses), état du parc, impayés par fournisseur.
-- **Alertes importantes** (cliquables) : camions immobilisés, stock faible, factures impayées, rapports en attente ou en retard, dépense de carburant inhabituelle.
-- **Dernières activités**, **Indicateurs clés** (carburant, entretien, pneus, CA, résultat) et **Dernier rapport validé**.
-Par défaut, le tableau de bord s'ouvre sur le dernier mois contenant de l'activité. Le filtre Site s'applique aux voyages, carburant,
-entretiens, pneus, camions, chauffeurs et stocks ; la trésorerie et les rapports mensuels sont consolidés (tous sites).
-La navigation se fait par la **barre latérale** bleu nuit (sur mobile : menu natif d'Odoo).
+Le menu **Gestion SAF** contient :
 
-## Établir le rapport mensuel (les 50 indicateurs)
-1. **Rapports mensuels → Nouveau rapport** : choisir **mois** et **année**, votre nom ; laisser coché
-   « Pré-remplir depuis les données enregistrées ».
-2. Le rapport s'ouvre avec les **51 lignes** du questionnaire (50 numéros + le n° 35 en double du document d'origine).
-   Les indicateurs calculables sont déjà remplis (voyages, carburant, entretien, pneus, stocks, factures, effectifs…).
-3. Complétez les autres : colonne **Valeur** (et **2e valeur** quand la ligne en demande deux : *Ouaga | Bobo*,
-   *Mercedes | Sinotruk*, *Caisse | Banque*…). Le bouton *Saisie détaillée* (case « Renseignés ») ouvre la liste groupée par catégorie.
-4. Les n° 17 (total pneus) et n° 50 (résultat = CA − charges) se calculent seuls.
-5. **Confirmer les zéros** : si une valeur est réellement 0, ce bouton la marque comme renseignée.
-6. **Brouillon** : enregistrez à tout moment, reprenez plus tard.
-7. **Soumettre** : refusé tant qu'un indicateur obligatoire n'est pas renseigné (la liste manquante est affichée).
-8. L'administrateur reçoit une activité « Valider le rapport ». Il **Valide** ou **Refuse** (avec motif).
-   En cas de refus, le responsable est notifié, corrige et resoumet.
-9. **Rapport validé = verrouillé** : plus aucune modification, ni suppression. Seul un administrateur peut
-   le *Remettre en brouillon* (action tracée dans l'historique du rapport).
-10. **Imprimer (PDF)** et **Exporter (Excel)** disponibles à tout moment (l'Excel contient aussi la feuille « Anomalies du document »).
+- **Tableau de bord** : nombre total de camions, camions actifs et immobilisés, chargements, litres de carburant, dépenses de maintenance, voyages terminés et sites configurés. Les chiffres sont des totaux issus des enregistrements accessibles à l'utilisateur; il n'y a pas de filtre de période ou de site.
+- **Parc automobile → Camions / Chauffeurs** : véhicules et chauffeurs, associés à un site.
+- **Transport → Voyages / Chargements et bons de sortie** : opérations de transport, chargements, bons, passage à Niangoloko et dépotage.
+- **Carburant / Maintenance** : ravitaillements, commandes d'achat associées, interventions et immobilisations.
+- **Magasin et pièces → Articles et stocks / Mouvements** : quantités par site et mouvements. Une sortie supérieure au stock disponible est refusée.
+- **Accidents et incidents / Ressources humaines** : événements et leur statut.
+- **Finances → Trésorerie et charges / Factures et créances** : recettes, dépenses, factures et soldes.
+- **Rapports mensuels** : génération et validation des indicateurs de période.
+- **Configuration / Sites** : accessible au groupe Direction. Les sites Ouagadougou, Bobo-Dioulasso et Abidjan sont créés à l'installation.
 
-## Anomalies du cahier des besoins
-Le bouton « Anomalies du cahier » (dans le rapport) liste les points relevés dans le document d'origine
-(n° 35 en double, « 31 novembre » inexistant, doubles valeurs, fautes…). Les libellés d'origine sont conservés
-tels quels dans Configuration → Catalogue des indicateurs.
+## Créer un rapport mensuel
 
-## Données « à date »
-Stocks, effectifs, impayés et camions immobilisés reflètent l'état **au moment du calcul**. Pour un mois clos,
-calculez le rapport le plus tôt possible après la fin du mois (ou corrigez les valeurs à la main avant soumission).
+1. Ouvrir **Rapports mensuels → Nouveau**.
+2. Saisir le nom, les dates de début et de fin. Sélectionner un ou plusieurs sites; laisser le champ vide pour inclure tous les sites.
+3. Enregistrer, puis cliquer **Générer les indicateurs**. Le rapport contient 51 lignes pour les 50 numéros du questionnaire, le n° 35 étant répété dans le document source.
+4. Vérifier les valeurs et ajouter les corrections ou précisions nécessaires. Les lignes sont modifiables tant que le rapport est en brouillon. Une nouvelle génération remplace toutes les lignes et leurs corrections.
+5. Un membre de la **Direction** clique **Valider**. Le rapport et ses indicateurs sont alors verrouillés.
+6. Pour corriger un rapport validé, la Direction clique **Remettre en brouillon**. Après correction, le rapport peut être généré à nouveau et validé.
 
-## Liaisons avec les applications Odoo
-La logistique et l'exécution des opérations restent dans **Gestion SAF**. Les documents commerciaux et comptables restent dans leurs applications Odoo :
-- **Ventes → Transport** : ouvrir une commande de vente et utiliser l'onglet *Logistique SAF* pour retrouver ses voyages. Depuis un voyage SAF, le champ *Commande de vente* permet aussi de sélectionner la commande associée.
-- **Achats → Opérations** : relier une commande d'achat à une opération Carburant, Maintenance ou Mouvement de stock. L'onglet *Opérations SAF* de la commande d'achat affiche les opérations liées.
-- **Inventaire → Magasin SAF** : un mouvement de stock SAF peut référencer un mouvement Odoo. Ce lien sert à retrouver le document correspondant ; il ne modifie pas les quantités de l'autre système.
-- **Facturation → SAF** : associer une facture client ou fournisseur Odoo à une facture SAF. Les factures Odoo sont également associables aux voyages. Les indicateurs d'impayés et de factures fournisseurs utilisent le montant comptable et le solde de la facture Odoo liée lorsqu'elle est comptabilisée ; les factures SAF non liées gardent leurs montants saisis dans SAF.
+Le rapport utilise les données saisies dans SAF et, lorsqu'elles sont liées et comptabilisées, les montants des factures Odoo. Les stocks, soldes et effectifs reflètent l'état au moment de la génération; les valeurs historiques ne sont pas reconstituées automatiquement.
 
-Les liaisons ne créent, ne valident et ne paient aucun document Odoo automatiquement. Les réceptions, lignes de commande, mouvements de stock et paiements restent à traiter dans les applications Odoo correspondantes. Les utilisateurs doivent avoir les droits Odoo Ventes, Achats, Inventaire ou Comptabilité pour voir et sélectionner les documents de ces applications.
+## Limites fonctionnelles
 
-## Indicateurs non calculés automatiquement
-n° 47 (salaires) et n° 48 (charges) : pas de source fiable dans l'application, donc saisie manuelle.
+- Cette version ne fournit pas d'export SAF PDF ou Excel.
+- Le groupe Responsable de site n'impose pas de restriction de visibilité par site.
+- Les liens vers Ventes, Achats, Inventaire et Comptabilité sont des associations de documents; ils ne créent, ne valident ni ne paient automatiquement les pièces Odoo.
+- Les rapports ne remplacent pas le rapprochement avec les pièces comptables ni la validation des règles métier par SAF.

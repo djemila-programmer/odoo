@@ -1,91 +1,43 @@
-# Documentation technique — saf_management (Odoo 19.0)
+# Documentation technique — `saf_management`
 
-## 1. Architecture
-```
-addons/saf_management/
-├── __manifest__.py              dépend de base + mail
-├── models/
-│   ├── saf_common.py            constantes (sites, mois, catégories)
-│   ├── saf_vehicle.py           saf.vehicle (camions)
-│   ├── saf_driver.py            saf.driver (chauffeurs)
-│   ├── saf_supplier.py          saf.supplier
-│   ├── saf_operation.py         saf.trip, saf.voucher, saf.fuel, saf.maintenance,
-│   │                            saf.tire.usage, saf.stock.item, saf.incident
-│   ├── saf_finance.py           saf.invoice, saf.cash.position
-│   ├── saf_indicator.py         saf.indicator (catalogue des 51 lignes)
-│   ├── saf_report.py            saf.report (rapport mensuel, workflow, calculs auto)
-│   ├── saf_report_line.py       saf.report.line (une ligne par indicateur)
-│   ├── saf_dashboard.py         saf.dashboard (TransientModel, cartes)
-│   └── res_users.py             helper saf_is_admin()
-├── wizard/saf_report_wizard.py  assistants : création de rapport (mois/année), refus
-├── controllers/main.py          GET /saf/report/<id>/xlsx (xlsxwriter)
-├── security/                    groupes, ACL (ir.model.access.csv), règles d'enregistrement
-├── data/                        séquences, indicator_data.xml (généré)
-├── views/ report/               vues XML, menus, rapport QWeb PDF
-├── demo/saf_demo.xml            données fictives [DEMO]
-├── static/                      logo, icône, thème SCSS, composants OWL (tableau de bord, barre latérale)
-└── tests/test_saf.py            29 tests
-```
+## Chargement par Odoo
 
-## 2. Modèle de données (résumé)
-- `saf.report` (1) — (51) `saf.report.line` — (1) `saf.indicator`. Unicité `(month, year, company)` et `(report, indicator)`.
-- `saf.vehicle` ← `saf.trip`, `saf.fuel`, `saf.maintenance`, `saf.tire.usage`, `saf.voucher`, `saf.incident` ; `saf.vehicle.driver_id` → `saf.driver`.
-- `saf.supplier` ← `saf.invoice` (`supplier_kind` stocké pour les agrégats) ; `saf.maintenance.supplier_id`.
-- Les indicateurs calculables ont une clé technique `key` ; `saf.report._auto_values()` associe chaque clé à une requête sur les opérations.
+Le manifeste charge `security/security.xml`, `security/ir.model.access.csv`, `data/sites.xml`, `views/saf_views.xml`, `views/menu.xml` et les trois actifs du tableau de bord/thème. L'initialisation Python importe uniquement `models/saf_models.py`.
 
-## 3. Sécurité
-Groupes (`res.groups.privilege` « SAF Management », Odoo 19) : `group_saf_consult` ⊂ `group_saf_user` ⊂ `group_saf_admin` (héritage `implied_ids`).
-- **ACL** : consultation = lecture ; responsable = CRUD sur les opérations, lecture du catalogue ; admin = tout.
-- **Règles d'enregistrement** (`saf_rules.xml`) sur `saf.report` et `saf.report.line` :
-  consultation → rapports validés uniquement ; responsable → lecture de ses rapports + validés, écriture sur ses rapports en brouillon/refusé ; admin → tout.
-- **Verrouillage applicatif** (défense en profondeur, indépendant des règles) :
-  `saf.report.write` refuse toute écriture sur un rapport validé (et sur un rapport soumis pour un non-admin) ;
-  `saf.report.line.write/create/unlink` contrôlent le statut, interdisent la modification des lignes dérivées
-  et la création/suppression manuelle ; la suppression d'un rapport soumis/validé est refusée.
-  Le contexte `saf_internal` n'est utilisé que par le code du module (workflow, calculs).
-- Les transitions (`action_submit`…) vérifient l'identité (propriétaire ou admin) puis écrivent en `sudo()` car les règles d'écriture vérifient aussi l'état *après* modification.
+Les autres sources retirées du dépôt n'étaient importées ni par les fichiers `__init__.py` ni par le manifeste; elles ciblaient une ancienne série de modèles incompatible avec l'application actuellement installée.
 
-## 4. Workflow et notifications
-`draft → submitted → validated` ; `submitted → refused → submitted` ; `validated/submitted/refused → draft` (admin).
-Chatter + suivi des champs (`mail.thread`). À la soumission : `mail.activity` « À faire » pour chaque administrateur ;
-à la validation/refus : message au responsable (+ activité de correction en cas de refus).
+## Modèles et relations
 
-## 5. Calculs automatiques
-| Mécanisme | Détail |
-|---|---|
-| `action_compute_auto` | remplit les lignes dont `indicator.can_auto` est vrai, marque `answered` |
-| Dérivés | n° 17 = n° 14+15+16 ; n° 50 = n° 49 − n° 48 (`_recompute_derived`, relancé à chaque saisie) |
-| Champs `answered` | distingue « 0 saisi » de « non renseigné » (contrôle des champs obligatoires) |
-| Sémantique « à date » | effectifs, stocks, impayés, camions immobilisés = état au moment du calcul |
+`models/saf_models.py` définit les modèles SAF : sites, véhicules, chauffeurs, voyages, chargements, carburant, maintenance, articles et mouvements de stock, accidents, événements RH, écritures financières, factures, rapports mensuels et indicateurs.
 
-## 6. Exports
-- **PDF** : `ir.actions.report` QWeb `saf_management.report_saf_report_document` (A4, par catégorie, anomalies, signatures).
-- **Excel** : contrôleur HTTP `auth='user'`, contrôle `check_access('read')` (donc les règles de lecture s'appliquent), 2 feuilles.
-- Export natif Odoo (liste → Exporter) disponible sur toutes les listes.
+- Un site regroupe les véhicules, chauffeurs et opérations.
+- Un véhicule et un chauffeur sont reliés aux voyages; les opérations de maintenance et incidents se rattachent aux véhicules.
+- Un rapport contient ses lignes d'indicateurs; chaque rapport couvre une période et peut être limité à plusieurs sites.
+- `sale.order` est étendu pour relier les voyages; `purchase.order` pour relier carburant, maintenance et mouvements de stock.
+- `account.move` est étendu pour relier les factures SAF et les voyages. Le type de pièce comptable est contrôlé à la création d'une facture SAF liée.
 
-## 7. Catalogue des indicateurs
-`tools/generate_indicators.py` régénère `data/indicator_data.xml` ; il contient les libellés d'origine **non modifiés**
-(`label_original`), un libellé de travail dynamique (`{period}`, `{end}`, `{month_label}`) et les notes d'anomalie.
-Le fichier est en `noupdate="1"` : après modification du générateur, mettre à jour les enregistrements via l'interface
-(Configuration → Catalogue) ou réinstaller sur une base de test.
+Ces champs établissent des liens. Ils ne créent ni ne valident automatiquement les pièces commerciales, de stock ou comptables.
 
-## 7 bis. Interface (thème « Dark Premium Corporate »)
-Aucun code source d'Odoo n'est modifié : tout passe par les mécanismes officiels (assets, registre OWL).
-| Élément | Fichier | Rôle |
-|---|---|---|
-| Tableau de bord | `static/src/dashboard/saf_dashboard.{js,xml}` | Action cliente OWL `saf_management.dashboard` ; données via `saf.dashboard.get_data(mois, année, site)` ; graphiques Chart.js (bundle natif `web.chartjs_lib`) ; compteurs animés ; filtres mois / année / site |
-| Barre latérale | `static/src/dashboard/saf_sidebar.{js,xml}` | Composant enregistré dans `main_components` ; lit l'arbre du menu SAF via le service `menu` ; suit l'action ouverte (entrée active orange) ; n'apparaît que dans l'application SAF |
-| Thème | `static/src/scss/saf.scss` | Palette officielle ; barre supérieure bleu nuit ; classe `body.o_saf_theme` posée uniquement quand l'application SAF est active (les autres applications Odoo ne sont pas affectées) ; responsive (barre latérale masquée sous 992 px, menu natif conservé) |
-| Données | `models/saf_dashboard.py` | Modèle abstrait ; calcul avec les droits de l'utilisateur ; aucune valeur inventée |
-Alertes produites : camions immobilisés, stocks sous le seuil, factures impayées, rapports en attente / en retard,
-dépense de carburant inhabituelle (seulement si ≥ 3 mois d'historique non nuls : > 1,5 × la moyenne).
+## Rapport mensuel
 
-## 8. Compatibilité Odoo 19 (points d'attention)
-`<list>` (plus de `<tree>`), `invisible="expr"` (plus de `attrs`), `models.Constraint`, `res.users.group_ids`,
-`res.groups.privilege`, `<chatter/>`.
+`saf.monthly.report.action_generate()` calcule les indicateurs à partir des enregistrements SAF et des factures comptabilisées liées. Le questionnaire fournit 50 numéros mais 51 lignes, car le n° 35 apparaît deux fois; les deux lignes conservent le code `35`. Le CA porte le code `49`, et le résultat (CA moins charges) le code `50`.
 
-## 9. Limites connues
-- Une seule société par rapport ; pas de règles multi-société avancées.
-- Impayés/stocks « à date » = état courant (pas d'historisation des soldes).
-- Charges (n° 48) et salaires (n° 47) en saisie manuelle.
-- Pas de rappel automatique (cron) avant l'échéance du 1er du mois à 18h : le rapport affiche seulement l'état « en retard ».
+Les rapports ont deux états : brouillon et validé. La Direction valide ou remet un rapport en brouillon. Les rapports et indicateurs validés sont verrouillés. La génération n'est permise qu'en brouillon et remplace les lignes précédemment générées.
+
+Les indicateurs de stock et de solde utilisent l'état courant, non une photographie historique. Les montants utilisent la devise de la société Odoo. Voir [50_indicateurs.md](50_indicateurs.md) pour le détail des sources.
+
+## Sécurité
+
+Les groupes `group_saf_user`, `group_saf_site_manager` et `group_saf_director` s'héritent dans cet ordre. Les ACL donnent aux deux premiers la lecture/création/modification sans suppression; Direction peut aussi supprimer. La validation et la réouverture des rapports sont limitées à Direction.
+
+Aucune règle d'enregistrement ne limite automatiquement les données au site d'un utilisateur. Cette politique doit être décidée et configurée avant une mise en production multi-sites.
+
+## Interface et tests
+
+- Vues et menus : `views/saf_views.xml`, `views/menu.xml`.
+- Tableau de bord OWL : `static/src/js/dashboard.js`, `static/src/xml/dashboard.xml`.
+- Styles : `static/src/scss/saf.scss`.
+- Tests ORM : `tests/test_saf.py`, `tests/test_integrations.py`.
+- Exécuter avec `scripts\\04_lancer_tests.bat` sur la base de test dédiée.
+
+Le tableau de bord affiche des agrégats globaux issus des données accessibles à l'utilisateur; il n'applique pas de filtre de site ni de période. Cette version ne contient pas de contrôleur d'export PDF/Excel.

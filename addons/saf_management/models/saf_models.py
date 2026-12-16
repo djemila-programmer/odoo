@@ -1,5 +1,5 @@
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from dateutil.relativedelta import relativedelta
 from datetime import date
 
@@ -16,7 +16,7 @@ class SafSite(models.Model):
     city = fields.Char(string="Ville")
     country = fields.Char(string="Pays", default="Burkina Faso")
     manager_id = fields.Many2one("res.users", string="Responsable")
-    _sql_constraints = [("saf_site_code_uniq", "unique(code)", "Le code du site doit être unique.")]
+    _unique_code = models.Constraint("unique (code)", "Le code du site doit être unique.")
 
 
 class SafVehicle(models.Model):
@@ -332,17 +332,33 @@ class SafMonthlyReport(models.Model):
     indicator_ids = fields.One2many("saf.report.indicator", "report_id", string="Indicateurs")
     notes = fields.Text(string="Observations")
 
+    @api.constrains("date_from", "date_to")
+    def _check_dates(self):
+        for report in self:
+            if report.date_to < report.date_from:
+                raise ValidationError(_("La date de fin ne peut pas précéder la date de début."))
+
+    def write(self, vals):
+        if vals.get("state") == "validated" and not self.env.user.has_group("saf_management.group_saf_director"):
+            raise AccessError(_("Seule la Direction peut valider un rapport."))
+        if any(report.state == "validated" for report in self):
+            if vals != {"state": "draft"} or not self.env.user.has_group("saf_management.group_saf_director"):
+                raise UserError(_("Un rapport validé est verrouillé. La Direction peut le remettre en brouillon."))
+        return super().write(vals)
+
+    def unlink(self):
+        if any(report.state == "validated" for report in self):
+            raise UserError(_("Remettez le rapport en brouillon avant de le supprimer."))
+        return super().unlink()
+
     def action_generate(self):
         Indicator = self.env["saf.report.indicator"]
         for report in self:
+            if report.state != "draft":
+                raise UserError(_("Seul un rapport en brouillon peut être généré."))
             report.indicator_ids.unlink()
             d1, d2 = report.date_from, report.date_to
             site_domain = [("site_id", "in", report.site_ids.ids)] if report.site_ids else []
-            def count(model, domain):
-                return self.env[model].search_count(domain + site_domain)
-            def total(model, field, domain):
-                rows = self.env[model].search(domain + site_domain)
-                return sum(rows.mapped(field))
             def add(code, label, value, unit="Nombre", note="Calculé depuis les opérations saisies"):
                 Indicator.create({"report_id": report.id, "code": code, "label": label, "value": value or 0, "unit": unit, "source_note": note})
             trip_d = [("departure_date", ">=", fields.Datetime.to_datetime(d1)), ("departure_date", "<", fields.Datetime.to_datetime(d2 + relativedelta(days=1)))]
@@ -399,8 +415,6 @@ class SafMonthlyReport(models.Model):
 
             invoices = self.env["saf.invoice"].search([("partner_type", "=", "customer")])
             invoices = invoices.filtered(lambda invoice: invoice_value(invoice, "amount_due") > 0)
-            for partner in ["SOFAO GROUPE", "SOCODIFA", "SITARAIL", "SONABHY"]:
-                pass
             add("24", "Factures impayées SOFAO GROUPE", sum(invoice_value(x, "amount_due") for x in invoices if "SOFAO" in (invoice_partner(x) or "").upper()), "Devise", "Créances ouvertes à la date de génération.")
             add("25", "Factures impayées SOCODIFA", sum(invoice_value(x, "amount_due") for x in invoices if "SOCODIFA" in (invoice_partner(x) or "").upper()), "Devise", "Créances ouvertes à la date de génération.")
             add("26", "Préfinancement SOCODIFA à Ouaga et Abidjan", sum(fin.filtered(lambda x: x.entry_type == "prefinancing" and x.partner_name and "SOCODIFA" in x.partner_name.upper()).mapped("amount")), "Devise")
@@ -417,32 +431,44 @@ class SafMonthlyReport(models.Model):
             add("33", "Camions dépautés / dépotés", len(trips.filtered(lambda x: x.unloaded)))
             add("34", "Camions non dépotés", len(trips.filtered(lambda x: x.state == "done" and not x.unloaded)))
             add("35", "Valeur du stock restant de pièces de rechange", sum(items.filtered(lambda x: x.category == "spare").mapped("quantity")), "Unités", "Quantité de pièces; valorisation à compléter si coûts unitaires disponibles.")
-            # 36-50 : accidents, immobilisation, RH, flotte, manquants, salaires, charges, CA, résultat
+            # Le questionnaire source répète le numéro 35 pour les accidents.
             accidents = self.env["saf.accident"].search(date_d + site_domain)
             drivers = self.env["saf.driver"].search(site_domain)
             hr = self.env["saf.hr.event"].search(hr_d + ([("driver_id.site_id", "in", report.site_ids.ids)] if report.site_ids else []))
             vehicles = self.env["saf.vehicle"].search(site_domain)
-            add("36", "Accidents des camions SAF", len(accidents))
-            add("37", "Camions SAF immobilisés à la clôture", len(vehicles.filtered(lambda x: x.state in ("maintenance", "stopped"))))
-            add("38", "Nombre de chauffeurs SAF", len(drivers.filtered(lambda x: x.state in ("active", "backup"))))
-            add("39", "Absences des chauffeurs", len(hr.filtered(lambda x: x.event_type == "absence" and x.state == "validated")))
-            add("40", "Lettres d'explication émises", len(hr.filtered(lambda x: x.event_type == "explanation")))
-            add("41", "Chauffeurs démissionnés", len(hr.filtered(lambda x: x.event_type == "resignation")))
-            add("42", "Chauffeurs sur banc de touche", len(drivers.filtered(lambda x: x.state == "backup")))
-            add("43", "Chauffeurs recrutés", len(hr.filtered(lambda x: x.event_type == "recruitment" and x.state == "validated")))
-            add("44", "Demandes d'emploi en attente", len(hr.filtered(lambda x: x.event_type == "recruitment_request" and x.state == "draft")))
-            add("45", "Camions SAF actifs", len(vehicles.filtered(lambda x: x.active and x.state != "stopped")))
-            add("46", "Manquants carburant ou marchandises", sum(fin.filtered(lambda x: x.entry_type == "shortage").mapped("amount")), "Devise")
-            add("47", "Créancier total des chauffeurs", sum(drivers.mapped("advance_balance")), "Devise", "Somme des soldes chauffeur enregistrés.")
-            add("48", "Salaires payés au personnel", sum(fin.filtered(lambda x: x.entry_type == "salary").mapped("amount")), "Devise")
+            add("35", "Accidents des camions SAF", len(accidents))
+            add("36", "Camions SAF immobilisés à la clôture", len(vehicles.filtered(lambda x: x.state in ("maintenance", "stopped"))))
+            add("37", "Nombre de chauffeurs SAF", len(drivers.filtered(lambda x: x.state in ("active", "backup"))))
+            add("38", "Absences des chauffeurs", len(hr.filtered(lambda x: x.event_type == "absence" and x.state == "validated")))
+            add("39", "Lettres d'explication émises", len(hr.filtered(lambda x: x.event_type == "explanation")))
+            add("40", "Chauffeurs démissionnés", len(hr.filtered(lambda x: x.event_type == "resignation")))
+            add("41", "Chauffeurs sur banc de touche", len(drivers.filtered(lambda x: x.state == "backup")))
+            add("42", "Chauffeurs recrutés", len(hr.filtered(lambda x: x.event_type == "recruitment" and x.state == "validated")))
+            add("43", "Demandes d'emploi en attente", len(hr.filtered(lambda x: x.event_type == "recruitment_request" and x.state == "draft")))
+            add("44", "Camions SAF actifs", len(vehicles.filtered(lambda x: x.active and x.state != "stopped")))
+            add("45", "Manquants carburant ou marchandises", sum(fin.filtered(lambda x: x.entry_type == "shortage").mapped("amount")), "Devise")
+            add("46", "Créancier total des chauffeurs", sum(drivers.mapped("advance_balance")), "Devise", "Somme des soldes chauffeur enregistrés.")
+            add("47", "Salaires payés au personnel", sum(fin.filtered(lambda x: x.entry_type == "salary").mapped("amount")), "Devise")
             charges = sum(fin.filtered(lambda x: x.entry_type == "expense").mapped("amount"))
-            add("49", "Charges totales SAF", charges, "Devise")
+            add("48", "Charges totales SAF", charges, "Devise")
             revenue = sum(trips.mapped("revenue")) + sum(fin.filtered(lambda x: x.entry_type == "income").mapped("amount"))
-            add("50", "Chiffre d'affaires SAF / résultat CA - charges", revenue - charges, "Devise", "Valeur affichée = résultat (CA moins charges); le CA est traçable dans les voyages et recettes.")
+            add("49", "Chiffre d'affaires SAF", revenue, "Devise", "Somme des recettes saisies dans les voyages et les mouvements financiers.")
+            add("50", "Résultat SAF (CA - charges)", revenue - charges, "Devise")
         return True
 
     def action_validate(self):
+        if not self.env.user.has_group("saf_management.group_saf_director"):
+            raise AccessError(_("Seule la Direction peut valider un rapport."))
+        if any(len(report.indicator_ids) != 51 for report in self):
+            raise UserError(_("Générez les 51 indicateurs avant de valider le rapport."))
         self.write({"state": "validated"})
+        return True
+
+    def action_reset_draft(self):
+        if not self.env.user.has_group("saf_management.group_saf_director"):
+            raise AccessError(_("Seule la Direction peut remettre un rapport en brouillon."))
+        self.write({"state": "draft"})
+        return True
 
 
 class SafReportIndicator(models.Model):
@@ -457,6 +483,23 @@ class SafReportIndicator(models.Model):
     value = fields.Float(string="Valeur")
     unit = fields.Char(string="Unité")
     source_note = fields.Char(string="Source et observations")
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        report_ids = [vals.get("report_id") for vals in vals_list if vals.get("report_id")]
+        if self.env["saf.monthly.report"].browse(report_ids).filtered(lambda report: report.state == "validated"):
+            raise UserError(_("Les indicateurs d'un rapport validé ne peuvent pas être modifiés."))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if any(indicator.report_id.state == "validated" for indicator in self):
+            raise UserError(_("Les indicateurs d'un rapport validé ne peuvent pas être modifiés."))
+        return super().write(vals)
+
+    def unlink(self):
+        if any(indicator.report_id.state == "validated" for indicator in self):
+            raise UserError(_("Les indicateurs d'un rapport validé ne peuvent pas être supprimés."))
+        return super().unlink()
 
 
 class SaleOrder(models.Model):
